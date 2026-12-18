@@ -30,5 +30,6 @@ preferred-citation:
     - family-names: Gaspers
       given-names: Serge
       affiliation: "UNSW Sydney, Australia"
+      orcid: "https://orcid.org/0000-0002-6947-9238"
   year: 2026
   doi: 10.5281/zenodo.25393241
