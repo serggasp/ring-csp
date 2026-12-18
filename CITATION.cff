@@ -10,6 +10,7 @@ authors:
   - family-names: Gaspers
     given-names: Serge
     affiliation: "UNSW Sydney, Australia"
+    orcid: "https://orcid.org/0000-0002-6947-9238"
 doi: 10.5281/zenodo.25393241
 identifiers:
   - type: doi
