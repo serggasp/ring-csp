@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Ring CSPs in subexponential time: paper and Lean development"
+abstract: >-
+  The paper "A Refutation of #ETH via Ring CSPs, and Its Algorithmic
+  Consequences" with its LaTeX source and an ancillary Lean 4 formalisation
+  of its main results.
+authors:
+  - family-names: Gaspers
+    given-names: Serge
+    affiliation: "UNSW Sydney, Australia"
+    orcid: "https://orcid.org/0000-0002-6947-9238"
+doi: 10.5281/zenodo.25393241
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25393241
+    description: "Concept DOI, all versions"
+repository-code: "https://github.com/serggasp/ring-csp"
+keywords:
+  - Ring CSP
+  - exponential time hypothesis
+  - counting satisfying assignments
+  - exact algorithms
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "A Refutation of #ETH via Ring CSPs, and Its Algorithmic Consequences"
+  authors:
+    - family-names: Gaspers
+      given-names: Serge
+      affiliation: "UNSW Sydney, Australia"
+      orcid: "https://orcid.org/0000-0002-6947-9238"
+  year: 2026
+  doi: 10.5281/zenodo.25393241
