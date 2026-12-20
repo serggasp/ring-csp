@@ -5,6 +5,22 @@ Paper and Lean development for Ring CSPs in subexponential time.
 **Paper:** *A Refutation of #ETH via Ring CSPs, and Its Algorithmic Consequences*, by
 Serge Gaspers (UNSW Sydney, Australia).
 
+## Abstract
+
+A Ring CSP gives every constraint a function into a commutative ring, and its partition
+function sums, over all assignments, the product of these functions. We give a short proof
+that, for every $\varepsilon>0$, the partition function of an instance whose constraint widths
+are at most $B$ and sum to $L$ can be computed with $C_\varepsilon^B\,2^{\varepsilon L}$
+operations. With the counting sparsification lemma, this refutes the Exponential Time
+Hypothesis and its counting version. Our fastest algorithm uses
+$2^{O(L/\sqrt{\log(2+L/B)})}$ operations, polynomial space and no division, and so recovers
+the running times of the recent subexponential-time algorithms for counting satisfying
+assignments in this more general setting. The same decomposition gives an
+$N^{\sqrt2+o(1)}$ upper bound for the sum-of-squares composition problem over every
+commutative ring. Applications include the chromatic number in time subexponential in the
+number of edges, TSP on digraphs of any density, Maximum-Weight $d$-Set Packing, and the
+amplitudes of quantum circuits.
+
 ## Contents
 
 - `paper/`: the LaTeX source of the paper (`main.tex`, `references.bib`) and its PDF
