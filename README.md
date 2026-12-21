@@ -42,7 +42,8 @@ polynomial in the input size and $\log(1/\varepsilon)$.
 ## Citation
 
 All versions of this repository are archived on Zenodo under the DOI
-[10.5281/zenodo.25393241](https://doi.org/10.5281/zenodo.25393241). Citation metadata are in
+[10.5281/zenodo.25393241](https://doi.org/10.5281/zenodo.25393241); release v1.0 has the DOI
+[10.5281/zenodo.25488230](https://doi.org/10.5281/zenodo.25488230). Citation metadata are in
 [`CITATION.cff`](CITATION.cff).
 
 ## Licence
