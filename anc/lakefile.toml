@@ -1,0 +1,172 @@
+name = "RingCSP"
+version = "0.1.0"
+defaultTargets = ["RingCSP"]
+
+[leanOptions]
+pp.unicode.fun = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "Algolean"
+git = "https://github.com/Shreyas4991/Algolean"
+rev = "8c6e8f66f8bc8784acfcfd4181f906b44c778fe9"
+
+[[lean_lib]]
+name = "RingCSP"
+
+[[lean_lib]]
+name = "EthStatements"
+srcDir = "External/FormalMathEth/proof/statements"
+globs = [
+  "NetworkStatements",
+  "StepMachineStatements",
+  "ThreeSatStatement",
+  "KSatStatement",
+  "CountKSatStatement",
+  "ThreeSatRateStatement",
+  "ClauseBoundStatement",
+  "FixedWidthVariableBoundStatement",
+  "UniformInKStatement",
+  "MainTheoremFormsStatement",
+  "PaperSentencesStatement",
+  "ThmEveryDeltaStatement",
+  "EightSquareStatement",
+  "ParityChecksStatement",
+  "LevelsStatement",
+  "PiecesStatement",
+  "PartitionStatement",
+  "AppRunningTimeStatement",
+  "AppHalfPiecesStatement",
+  "AppVariablesStatement",
+  "CircuitLowerBoundStatement",
+  "CircuitLowerBoundInfinitelyOftenStatement",
+  "GraphProblemsStatement",
+  "ClausesOccurStatement",
+  "CliqueLevelsStatement",
+  "KSatFreeCodeStatement",
+  "PiecesCountedStatement",
+  "PrintedStatement",
+  "GivenStatement",
+  "VariablesFixedWidthStatement",
+  "PiecesFromEightSquaresStatement",
+  "CountedInstanceStatement",
+]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "EthMachines"
+srcDir = "External/FormalMathEth/proof/machines"
+globs = [
+  "StepMachines.+",
+  "ToTuring.+",
+  "QueryMachines.+",
+  "Wrap.+",
+  "TwoMachines.+",
+  "Tower.+",
+]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "EthNetworks"
+srcDir = "External/FormalMathEth/proof/networks"
+globs = [
+  "Groundwork.+",
+  "Paper.+",
+  "SingleBitPieces.+",
+  "Eight.+",
+  "Value.+",
+  "Variance.+",
+  "Coding.+",
+]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "EthThreesat"
+srcDir = "External/FormalMathEth/proof/threesat"
+globs = [
+  "Exits.+",
+  "Suffices.+",
+  "Enumerate.+",
+  "ThreeSatOnTree.+",
+  "ThreeSatPrinted.+",
+  "Printed.+",
+  "Given.+",
+]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "EthConsequences"
+srcDir = "External/FormalMathEth/proof/consequences"
+globs = [
+  "WidthK.+",
+  "CountKSat.+",
+  "CountKSatRate.+",
+  "GraphProblems.+",
+  "CircuitLowerBound.+",
+  "Occ.+",
+  "SplitCount.+",
+  "SplitSat.+",
+  "FreeCode.+",
+  "SizeCircuit.+",
+  "Complement.+",
+  "Sat3Graph.+",
+  "ThmCount.+",
+  "Consequences.+",
+  "FromPrinted.+",
+  "PrintedOrder.+",
+]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "EthSparsification"
+srcDir = "External/FormalMathEth/proof/sparsification"
+globs = [
+  "SparsifyWidthK.+",
+  "SparsificationLemma.+",
+  "UniformInK.+",
+  "StepSparsify.+",
+]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "EthRates"
+srcDir = "External/FormalMathEth/proof/rates"
+globs = [
+  "PaddedDescent.+",
+  "ClauseBound.+",
+  "GeneralPieces.+",
+  "OccurM.+",
+  "PiecesCounted.+",
+  "ExplicitCost.+",
+  "CountedToPadded.+",
+  "PiecesFromEightSquares.+",
+  "CountedRecursion.+",
+]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "EthVariables"
+srcDir = "External/FormalMathEth/proof/variables"
+globs = [
+  "VariableBound.+",
+  "SparsifyThenCount.+",
+  "RecursionWithPieces.+",
+  "RecursionToBound.+",
+  "PairsToBound.+",
+  "FixedWidthSteps.+",
+  "CountedInstance.+",
+  "ThmVariables.+",
+]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false}
+
+[[lean_lib]]
+name = "EthMaintheorem"
+srcDir = "External/FormalMathEth/proof/maintheorem"
+globs = [
+  "MinOfBounds.+",
+  "MainRoute.+",
+  "WidthThree.+",
+  "NamesInOrder.+",
+  "CountedRoute.+",
+]
+leanOptions = { autoImplicit = false, relaxedAutoImplicit = false}
