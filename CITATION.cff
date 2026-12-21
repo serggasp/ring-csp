@@ -4,8 +4,8 @@ type: software
 title: "Ring CSPs in subexponential time: paper and Lean development"
 abstract: >-
   The paper "A Refutation of #ETH via Ring CSPs, and Its Algorithmic
-  Consequences" with its LaTeX source and an ancillary Lean 4 formalisation
-  of its main results.
+  Consequences" with its LaTeX source and an ancillary Lean 4 development
+  that proves every formal statement of the paper.
 authors:
   - family-names: Gaspers
     given-names: Serge
@@ -16,6 +16,11 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25393241
     description: "Concept DOI, all versions"
+  - type: doi
+    value: 10.5281/zenodo.25488230
+    description: "Version v1.0"
+version: v1.0
+date-released: 2026-12-21
 repository-code: "https://github.com/serggasp/ring-csp"
 keywords:
   - Ring CSP
