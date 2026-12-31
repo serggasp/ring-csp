@@ -1,0 +1,6 @@
+Copyright (c) 2026 Serge Gaspers. All rights reserved.
+
+The files in this directory (the paper and its LaTeX source) are not
+licensed for reuse, modification, or redistribution. The Lean code
+and ancillary files elsewhere in this repository are licensed separately
+under the Apache License 2.0 (see ../LICENSE).
