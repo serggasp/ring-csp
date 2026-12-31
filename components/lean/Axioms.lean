@@ -81,8 +81,8 @@ example : PaperII.Batch3.CorSteinerForestEdgesR := PaperII.Batch3.corSteinerFore
 #print axioms PaperII.Batch3.corSteinerForestEdgesR
 example : PaperII.Batch3.ThmSteinerForestR := PaperII.Batch3.thmSteinerForestR
 #print axioms PaperII.Batch3.thmSteinerForestR
-example : PaperII.VEWide.OfVER := PaperII.PaperII.VEWide.LinksVE.ofVER` (LinksVE.lean)
-#print axioms PaperII.PaperII.VEWide.LinksVE.ofVER` (LinksVE.lean)
+example : PaperII.VEWide.OfVER := PaperII.VEWide.LinksVE.ofVER
+#print axioms PaperII.VEWide.LinksVE.ofVER
 example : PaperII.Batch4.CorAllMulticutsR := PaperII.Batch4.AllMulticutsProof.corAllMulticutsR
 #print axioms PaperII.Batch4.AllMulticutsProof.corAllMulticutsR
 example : PaperII.Batch4.CorDfvsR := PaperII.Batch4.Proofs.Dfvs.corDfvsR
@@ -143,8 +143,8 @@ example : PaperII.Batch5.TWZeroOneR := PaperII.Batch5.twZeroOneR
 #print axioms PaperII.Batch5.twZeroOneR
 example : PaperII.Batch5.TandonViaWidthR := PaperII.Batch5.tandonViaWidthR
 #print axioms PaperII.Batch5.tandonViaWidthR
-example : PaperII.Batch5.ThmTandonWidthFullImpliesT := PaperII.PaperII.Batch5.LinksTandon.thmTandonWidthFullImpliesT` (LinksTandon.lean)
-#print axioms PaperII.PaperII.Batch5.LinksTandon.thmTandonWidthFullImpliesT` (LinksTandon.lean)
+example : PaperII.Batch5.ThmTandonWidthFullImpliesT := PaperII.Batch5.LinksTandon.thmTandonWidthFullImpliesT
+#print axioms PaperII.Batch5.LinksTandon.thmTandonWidthFullImpliesT
 example : PaperII.Batch6.EncAssemblyFixedM := PaperII.Batch6.Assembly.encAssemblyFixedM
 #print axioms PaperII.Batch6.Assembly.encAssemblyFixedM
 example : PaperII.Batch6.EncCentroidsM := PaperII.Batch6.CentroidsProof.encCentroidsM

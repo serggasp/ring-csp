@@ -32,7 +32,7 @@ compare them.
   are not formalised. `lean/README.md` explains how to build it, what is proved and what is
   assumed.
 - `checks/`: Python scripts that test statements of the paper by brute force on small instances
-  (`checks/own-encoding/` for Appendix A). Each script names the statements it tests by their
+  (`checks/own-encoding/` for Appendix A; the files `*_common.py` there are shared helpers, not checks). Each script names the statements it tests by their
   LaTeX labels. Run one with `python3 -I checks/<name>.py` from this folder; it prints whether
   the checks pass. They need only the Python standard library, except
   `successive_orderings.py`, which needs numpy.
