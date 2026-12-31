@@ -1,6 +1,5 @@
 /-
-Paper II (`../paper/main.tex`, Appendix A, Part G, lines 8724-8990 of the working tree
-of 2026-12-29): draft statements of batch 8, part d: the parts of G.3 that do not involve the local
+Paper II (`../paper/main.tex`, Appendix A, Part G): statements of batch 8, part d: the parts of G.3 that do not involve the local
 system `𝓛_{𝔟,F,𝔛}`: the prepared arrays (`enc:paths` (i)) and the potential graph of the weighted
 assembly with its count of potential pairs (`enc:assembly`, second part).
 

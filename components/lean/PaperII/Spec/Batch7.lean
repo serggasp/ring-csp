@@ -1,7 +1,6 @@
 /-
-Paper II (`../paper/main.tex`, Appendix A Part F "the fixed-graph route", lines
-6254-7042 of the working tree of 2026-12-29: F.1 fields, trees and the record identity; F.2 signed
-sums; F.3 the instances; the proof of `enc:reduction-fixed`): draft statements of batch 7.
+Paper II (`../paper/main.tex`, Appendix A Part F "the fixed-graph route": F.1 fields, trees and the record identity; F.2 signed
+sums; F.3 the instances; the proof of `enc:reduction-fixed`): statements of batch 7.
 
 Statements only (`def … : Prop`) and the constructions they mention; no proofs. Tiers as in
 `../../DESIGN.md` §2.4: **M** mathematics, **R** correctness of an explicit construction (never
@@ -15,7 +14,7 @@ defined here (namespace `PF`, and `RedF` for the reduction).
 | enc:rem-reuse | not stated (a remark on Part G) | – |
 | enc:def-kruskal | `PF.Tstar`, `PF.comps`, `PF.NamingFn`, `PF.IsNaming` | – |
 | enc:kruskal | `PF.EncKruskalM` | M |
-| enc:count | `PF.EncCountM` (hypothesis `lo ≤ n0^C` added 2026-12-29, new reviews required) | M |
+| enc:count | `PF.EncCountM` (hypothesis `lo ≤ n0^C`) | M |
 | enc:record-fixed | `PF.EncRecordFixedM` (with `PF.recSum`) | M |
 | enc:def-terms-fixed | `PF.IsFixedTerm`, `PF.ValidTerm`, `PF.caseOf`, `PF.sgn`, `PF.caseSum` | – |
 | enc:rounding-fixed | `PF.EncRoundingFixedM`, `PF.EncParamsF2M` (parameter facts of F.2) | M |
@@ -494,11 +493,10 @@ otherwise; every assignment extending `𝔣` has the product `ϖ(𝔣)` of the c
 comparisons and `a|_U = a_U(𝔣)`, and satisfies every comparison of `𝓘_1` if `𝔣` passes the
 direction checks.
 
-Hypothesis `∀ u, lo u ≤ n0^C` (fix of 2026-12-29, needs new reviews): the paper's thm:tandon has
-domains in `{0, …, n0^C}`, while `RedInput.Hyp` (frozen, batch 5) bounds only `hi u ≤ n0^C`. Without
+Hypothesis `∀ u, lo u ≤ n0^C`: the paper's thm:tandon has
+domains in `{0, …, n0^C}`, while `RedInput.Hyp` (batch 5) bounds only `hi u ≤ n0^C`. Without
 it the statement is false: a variable with the empty domain `{lo, …, hi}`, `lo > n0^C`, has no
-assignment, yet allowed pin-consistent fields exist (proved in `Proofs/Enc7Count.lean`,
-`Count.encCountOld_false`, for the earlier statement). The hypothesis is not needed by
+assignment, yet allowed pin-consistent fields exist. The hypothesis is not needed by
 `EncRecordFixedM` (an empty domain makes both sides `0`) nor by `RedF.EncReductionFixedExplicit`
 (`lo > n0^C ≥ hi` is an empty domain, which `redF` sends to the branch with no class). -/
 def EncCountM : Prop :=
@@ -946,9 +944,7 @@ hence the visited set and its records. The DFS from `w` visits exactly the verti
 reachable from `w` in `Γ[S]` (its fuel `nV + 1` exceeds the depth), which is all of `S` by the
 connectivity condition, and `r` is `[]` off `S`. Without the connectivity condition the reading is
 not unique: a vertex of `Γ` not adjacent to `S` can be added to `S` with any record without
-changing the word (`Proofs/Enc7DecNodeAmbig.lean`, `nodeWord_far`, `decNode_spec_far`).
-
-Change (2026-12-29, needs two new reviews): the connectivity condition was added. -/
+changing the word. -/
 def decNode (w : Fin (nV x)) (p : List Bool) :
     Option (Finset (Fin (nV x)) × (Fin (nV x) → List Bool)) :=
   if h : ∃ S : Finset (Fin (nV x)), ∃ r : Fin (nV x) → List Bool, w ∈ S ∧

@@ -15,13 +15,13 @@ open RingCSPSpec RingCSPSpecGroup2 Polynomial
 /-- One Boolean variable and one unary constraint. -/
 abbrev shape1 : Shape := ⟨1, 1, fun _ => 2, fun _ => by norm_num, fun _ => {0}⟩
 
-/-- The hypothesis of `ThmEngine` is satisfiable (and so is G1's `Reduced`). -/
+/-- The hypothesis of `ThmEngine` is satisfiable (and so is RingCSP's `Reduced`). -/
 example : PaperReduced shape1 ∧ shape1.Reduced := by
   refine ⟨⟨fun _ => ⟨0, by simp [shape1]⟩, fun _ => le_rfl, fun x => ⟨0, ?_⟩⟩,
     ⟨by simp, fun _ => ⟨0, by simp [shape1]⟩, fun _ => le_rfl, fun x => ⟨0, ?_⟩⟩⟩ <;>
   · fin_cases x; simp [shape1]
 
-/-- The empty shape: allowed by `PaperReduced`, excluded by G1's `Reduced` (this is the case that
+/-- The empty shape: allowed by `PaperReduced`, excluded by RingCSP's `Reduced` (this is the case that
 `EngineBridge` must handle separately). -/
 def shape0 : Shape := ⟨0, 0, Fin.elim0, fun x => x.elim0, Fin.elim0⟩
 
@@ -181,7 +181,7 @@ example : SlpIntWithin (fun _ : Unit => (256 : ℤ)) Set.univ (fun _ => 5) :=
 `lem:network`: a description is a word, and the skeleton (`K` and the scopes) must be computable.
 In the family below the number of (empty) scopes is an arbitrary function `k` of the word; the
 skeleton lists them, so the hypothesis "`skelProblem` within the bound" asks for an algorithm
-computing `k` (review B's counterexample pattern for `thm:tandon-width`, transferred). -/
+computing `k` (the degenerate family of `Batch2Sanity`, transferred). -/
 
 /-- Descriptions whose structure is `k x` empty scopes on one variable, all values `1`. -/
 def netB (k : Word → ℕ) : NetDescs :=

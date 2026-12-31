@@ -1,16 +1,15 @@
 /-
-Paper II (`../paper/main.tex`, statements unchanged since): the named
+Paper II (`../paper/main.tex`): the named
 proposition for `lem:vertex-encoding` (iii) that batch 3 uses as a hypothesis.
 
-Status: **draft, written with batch 3**. `lem:vertex-encoding` (iii) rests on
+`lem:vertex-encoding` (iii) rests on
 `cor:components-width`, hence on `thm:tandon-width` (batch 5). Several bounds of section 4
 (`cor:connected-sets` (ii), first bound; `cor:sigma-rho`, both bounds;
 `cor:connected-partitions`, second number, first bound) are proved through (iii). Batch 3 needs a
-name for it now: the T statements that use it take `LemVertexEncodingIIIT M` as an explicit
-hypothesis, exactly like `TandonHyp M` and `ThmTandonWidthT M`. Batch 5 states and reviews
-`cor:components-width` and `lem:vertex-encoding` (iii); if its statement differs from
-`LemVertexEncodingIIIT`, it must prove that its statement implies `LemVertexEncodingIIIT M`, so that
-the batch-3 statements stay meaningful.
+name for it: the T statements that use it take `LemVertexEncodingIIIT M` as an explicit
+hypothesis, exactly like `TandonHyp M` and `ThmTandonWidthT M`. Batch 5 states
+`cor:components-width` and `lem:vertex-encoding` (iii) and proves that its statement implies
+`LemVertexEncodingIIIT M`.
 
 Modelling.
 * `WVEData t` holds the data of (iii): Boolean variables `Fin nX`, which are *exactly* the variables
@@ -205,7 +204,7 @@ def wveFamily (C c : ℕ) : Set wveProblem.Inp :=
 /-- **lem:vertex-encoding (iii)** (table-given wide constraints), both time bounds, as the named
 proposition used by batch 3. Tier **T**. Does not depend on `TandonHyp` (paper: its proof goes
 through `cor:components-width` and `thm:tandon-width`, which use neither `thm:tandon` nor Tandon's
-theorem). Draft; to be reviewed with batch 3 and confirmed by batch 5 (see the file header).
+theorem). See the file header for its relation to batch 5.
 
 Paper: "(iii) Suppose instead that `𝓘`, `X_∨` and `L` are as in cor:components-width, with largest
 width `B_w` of the constraints outside `𝒞_∨`, that `x_v ∈ X_∨` for every `v ∈ V`, and let

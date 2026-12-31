@@ -1,6 +1,5 @@
 /-
-Paper II (`../paper/main.tex`, Appendix A, Part G, lines 8742-8880 of the working tree
-of 2026-12-29): draft statements of batch 8, part e: the cells and blocks of G.3
+Paper II (`../paper/main.tex`, Appendix A, Part G): statements of batch 8, part e: the cells and blocks of G.3
 (`enc:def-blocks`), the instructions and their routing (paragraph *Routing*), and `enc:paths` (iii)
 without the bit count.
 

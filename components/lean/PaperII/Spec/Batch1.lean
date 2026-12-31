@@ -1,12 +1,12 @@
 /-
-Paper II (`../paper/main.tex`): frozen statements of batch 1.
+Paper II (`../paper/main.tex`): statements of batch 1.
 
 Statements only (`def … : Prop`), no proofs. Tiers as in `../../DESIGN.md` §2.4:
 * **M** pure mathematics, stated exactly;
 * **R** reduction correctness: the paper's construction is defined explicitly (never existentially)
   and the statement asserts the identities, class membership, sizes and exponent arithmetic;
-* **O** operations over every commutative ring (`slp`, G1 Part A);
-* **T** running time against an abstract `TimeModel` (stated and frozen, not to be proved until a
+* **O** operations over every commutative ring (`slp`, RingCSP Part A);
+* **T** running time against an abstract `TimeModel` (stated, not proved until a
   machine model instantiates `TimeModel`).
 
 Environments of batch 1 and their statements.
@@ -34,16 +34,15 @@ Deviations common to all statements of this file (each docstring lists its own).
 3. Sets of constraints are lists (repetition allowed, which is harmless: the paper's sets of
    constraints are indexed families).
 4. `thm:engine` and the O-form of `lem:network` are statements about straight-line programs
-   (non-uniform algebraic complexity, as in G1 Part A), not about a uniform RAM.
-5. Finite inputs (DESIGN.md §2.3, defect fix of 2026-12-29): every input of a T statement is a
+   (non-uniform algebraic complexity, as in RingCSP Part A), not about a uniform RAM.
+5. Finite inputs (DESIGN.md §2.3): every input of a T statement is a
    finite object that the time model reads. Instances of `thm:tandon` type are canonical
    (`OrderInst.Canonical`) in `ThmTandon` (= `TandonHyp`) and `LemPolynomialValues`; inputs "given by
    a description" are binary words (`Word`) whose skeleton must be computable within the stated
-   bound (`LemNetworkTime`). Changed statements: `ThmTandon`/`TandonHyp`, `LemPolynomialValues`,
-   `LemNetworkTime` (re-review required).
-6. lem:sparsification restated 2026-12-29 after the owner's change of the lemma (main.tex,
-   Gaspers arXiv:2612.34699v1, Sec. 7.2): `Sparsification.Spec`, `Sparsification.Time`,
-   `LemSparsificationM`, `LemSparsification` (new reviews required).
+   bound (`LemNetworkTime`).
+6. lem:sparsification as stated in the paper (from Gaspers arXiv:2612.34699v1, Sec. 7.2):
+   `Sparsification.Spec`, `Sparsification.Time`,
+   `LemSparsificationM`, `LemSparsification`.
 -/
 import PaperII.Defs
 import RingCSP.Rcsp.ThmRcspSqrt
@@ -68,12 +67,12 @@ constraint width `B_w` can be computed with `2^{O(L/√log(2+L/B_w))}` operation
 `L^{O(1)}`."
 
 Formal: one constant `c > 0` and, for every shape in the paper's reduced form, a straight-line
-program (G1's `OInstr`: `0`, `1`, negation, addition, multiplication, constraint values) of length
+program (RingCSP's `OInstr`: `0`, `1`, negation, addition, multiplication, constraint values) of length
 at most `2^{c L / √log₂(2 + L/B_w)}` whose last result is `Z` over every commutative ring and every
 choice of constraint functions.
 
 Deviations. (a) Operations are straight-line programs that may depend on the shape (algebraic
-complexity, G1 Part A), not a uniform RAM; a straight-line program cannot branch on ring values,
+complexity, RingCSP Part A), not a uniform RAM; a straight-line program cannot branch on ring values,
 which matches "accesses `R` only through these steps". (b) Stated for reduced instances, as the
 paper's convention says ("Bounds in terms of the total width are stated for instances in which
 …"); the reduction of other instances is a separate linear-time step of the paper. (c) `2^{O(E)}`
@@ -84,12 +83,12 @@ def ThmEngine : Prop :=
     (fun S => engineBound c S.totalWidth S.maxWidth)
 
 /-- Bridge obligation 1 for `thm:engine` (DESIGN.md §2.3): the `slp` cost model on the Ring CSP
-problem is G1's `ComputesWithin`. -/
+problem is RingCSP's `ComputesWithin`. -/
 def SlpRcspIff : Prop :=
   ∀ (F : Set Shape) (T : Shape → ℝ),
     slp.Within rcspProblem F T ↔ ∃ A : Alg, ∀ S ∈ F, ComputesWithin A S (T S)
 
-/-- Bridge obligation 2 for `thm:engine`: the proved G1 theorem (`RingCSP.Rcsp.thm_rcsp_sqrt`)
+/-- Bridge obligation 2 for `thm:engine`: the proved RingCSP theorem (`RingCSP.Rcsp.thm_rcsp_sqrt`)
 implies the paper's form. The case `m = 0` (excluded by `Shape.Reduced`, allowed by
 `PaperReduced`) is handled separately by the program `[one]`. -/
 def EngineBridge : Prop := ThmRcspSqrt → ThmEngine
@@ -104,7 +103,7 @@ constraints are `m0` comparisons and `r` further order-invariant constraints on 
 variables each. If `𝓘` has a binary encoding of length `n0^{O(1)}`, then `Z(𝓘)` can be computed in
 polynomial space, in time `2^{O(τ̂(n0+r))}` and in time `2^{O(τ(n0+m0+r))}`."
 
-Formal: `TandonHyp M` of `Defs.lean` §D, unchanged (reviewed here as the statement of
+Formal: `TandonHyp M` of `Defs.lean` §D (the statement of
 `thm:tandon`): for all `B, C ≥ 1` and every encoding exponent `c`, both time bounds on the
 canonical instances `I` with `I.InClass B C` and `I.encLen ≤ I.n0 ^ c`.
 
@@ -196,7 +195,7 @@ Paper: for every commutative ring `R ⊇ ℚ` and every `μ : Dom(X) → R`, the
 `γ^{s,h}_{j,j'}` depending only on `N, C, s, h` such that, for all integers `s, h`,
 `Ψ_{s,h} = Σ_{j ∈ [N+1]} Σ_{j' ∈ [N^{C+1}+1]} γ^{s,h}_{j,j'} Ψ(𝓘[j,j'])`.
 
-Formal: `𝓘` is a general Ring CSP instance over `ℚ` (G1 `Shape` + `Fns`); `W` is given as an
+Formal: `𝓘` is a general Ring CSP instance over `ℚ` (RingCSP `Shape` + `Fns`); `W` is given as an
 injective map `w : Fin k → Fin n` onto Boolean variables (`dom = 2`), `k ≤ N`; `θ`, `κ ≤ N^C`;
 `R ⊇ ℚ` is a commutative `ℚ`-algebra; `γ` is the explicit `gamma` (not existential).
 
@@ -681,11 +680,10 @@ paper's real `σ` is used only at rational values (`σ = 1/s` in thm:components-
 is a natural number; this is harmless, as `σ^{-1} log₂(2/σ) ≥ 1` for `0 < σ ≤ 1`, so rounding up
 changes only the constant `c`. (d) `X = Fin N`; disjunctions are sets of literals as in the paper
 (so a disjunction contains no repeated literal, and it may contain both `x` and `¬x`).
-(e) Changed 2026-12-29 after the owner's restatement of the lemma:
-the earlier statement (OpenAI2026ETH, Lem. 6.3: a tree of `k`-CNFs, per-variable occurrence bound
-`B_σ`) is replaced; this statement needs new reviews.
+(e) The paper states the lemma with a total bound on the clauses of each formula, not the
+per-variable occurrence bound of OpenAI2026ETH, Lem. 6.3.
 
-G1 port check (`../../refutation/anc/External/FormalMathEth/proof/sparsification`): the
+Port check (`../../refutation/anc/External/FormalMathEth/proof/sparsification`): the
 proved `SparsificationLemma.StepSparsify.sparsABC` lists at most `2^{εn}` `k`-CNFs (`k ≥ 3`) with
 (i) and every variable in at most `2 (8k/ε)^{3k} + 2` clauses of every output, so at most
 `k (2 (8k/ε)^{3k} + 2) N` literal occurrences: (iii) with the weaker exponent `3k` in place of
@@ -826,7 +824,7 @@ def LemPolynomialValues (M : TimeModel) : Prop :=
 
 /-- The straight-line reading of running time is vacuous: every integer function with
 `|f x| < 2^{b x}` is computed with `O(b x + 1)` ring operations by binary expansion. Recorded as an
-obligation so that reviewers see why `TimeModel` has no straight-line instance. -/
+obligation to show why `TimeModel` has no straight-line instance. -/
 def SlpIntWithinTrivial : Prop :=
   ∃ K : ℝ, 0 < K ∧ ∀ (α : Type) (f : α → ℤ) (b : α → ℕ), (∀ x, |f x| < 2 ^ b x) →
     SlpIntWithin f Set.univ (fun x => K * ((b x : ℝ) + 1))

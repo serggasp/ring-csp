@@ -1,11 +1,10 @@
 /-
-Paper II (`../paper/main.tex`, Appendix A, lines 5310-6253 of the working tree of
-2026-12-29: `enc:uses`, `enc:notation`, `enc:tools`): draft statements of batch 6, and the shared
+Paper II (`../paper/main.tex`, Appendix A: `enc:uses`, `enc:notation`, `enc:tools`): statements of batch 6, and the shared
 objects of Appendix A that batches 7 (Part F) and 8 (Part G) import.
 
 Statements only (`def … : Prop`) and the constructions they mention; no proofs. Tiers as in
 `../../DESIGN.md` §2.4: **M** mathematics, **R** correctness of an explicit construction, **T**
-running time against an abstract `TimeModel` (stated and frozen, not provable in this model).
+running time against an abstract `TimeModel` (stated, not provable in this model).
 
 Environments of batch 6 and their statements.
 

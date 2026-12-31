@@ -1,9 +1,8 @@
 /-
-Paper II (`../paper/main.tex`, Appendix A, Part G, lines 9072-9125, 9226-9646 of the
-working tree of 2026-12-29): draft statements of batch 8, part h: outer data, candidates of bounded
+Paper II (`../paper/main.tex`, Appendix A, Part G): statements of batch 8, part h: outer data, candidates of bounded
 format and kept outer indices of `ℒ_{𝔟,F,𝔛}` and of the trial systems, `enc:payload`,
 `enc:bijection`, `enc:parameters`, and **the explicit reduction of Part G** with
-`enc:reduction` against the frozen interface `Batch5.Enc.GenSpec`.
+`enc:reduction` against the interface `Batch5.Enc.GenSpec`.
 
 Statements only. Tier **M** unless marked **R**. Nothing here depends on `TandonHyp`.
 

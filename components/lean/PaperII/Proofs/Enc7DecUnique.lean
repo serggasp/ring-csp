@@ -1,4 +1,4 @@
-import PaperII.Proofs.Enc7DecNodeAmbig
+import PaperII.Proofs.Enc7NodeWord
 
 /-! **Node words are uniquely decodable** (the paper: "given `v`, `E_v` is injective").
 

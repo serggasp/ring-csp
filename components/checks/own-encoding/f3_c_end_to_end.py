@@ -43,7 +43,7 @@ vertices have internal nodes at the skipped depth 1).
 
 Mutations: (M1) F_h counts components with terminals too; (M2) the top
 names a component with a terminal by its least vertex; (I) S_v is free when
-a_v = 0 (an error found in review). Each must break (3).
+a_v = 0. Each must break (3).
 Run: python3 -I f3_c_end_to_end.py
 """
 import itertools

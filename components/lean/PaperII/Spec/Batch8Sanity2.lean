@@ -61,7 +61,7 @@ noncomputable example (x : RedInput) (C : ℕ) (b : ExtBranch (keyData x C))
 noncomputable example (x : RedInput) (C : ℕ) (b : ExtBranch (keyData x C))
     (S : List (Row (keyData x C))) : PaperII.Batch6.Loc.LocalSystem 0 := Ltr b S
 
-/-- The final statement is the frozen interface `GenSpec` for the explicit decoder and reduction,
+/-- The final statement is the interface `GenSpec` for the explicit decoder and reduction,
 for every large enough `N_*`. -/
 example : RedG.EncReductionExplicit ↔ ∀ B C : ℕ, 1 ≤ B → 1 ≤ C → ∃ N0 : ℕ, ∀ Nstar : ℕ,
     N0 ≤ Nstar → GenSpec B C (RedG.decG B C) (RedG.redG B C Nstar) := Iff.rfl

@@ -14,7 +14,7 @@ hence `F(U) = [U = ∅] - Σ_B F(U \ B)`.
   on the number of strong components gives `(-1)^{c(D)}`. Under the same hypothesis strong and
   weak connectivity coincide, so `c(D) = k(D)`.
 This replaces the paper's appeal to Stanley's theorem and the condensation `D*` by a direct
-argument; the statement proved is the frozen `LemReciprocity`.
+argument; the statement proved is the statement `LemReciprocity`.
 -/
 import PaperII.Spec.Batch1
 

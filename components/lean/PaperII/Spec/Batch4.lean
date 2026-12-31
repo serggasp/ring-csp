@@ -1,6 +1,5 @@
 /-
-Paper II (`../paper/main.tex`, statements unchanged since; proofs read
-at): draft statements of batch 4 (sections `sec:orders` and `sec:directed`,
+Paper II (`../paper/main.tex`): statements of batch 4 (sections `sec:orders` and `sec:directed`,
 environments 25 to 30 and 34 to 41 of DESIGN.md §4).
 
 Statements only (`def … : Prop`) and the constructions they mention; no proofs. Tiers as in
@@ -14,7 +13,7 @@ Statements only (`def … : Prop`) and the constructions they mention; no proofs
   uses. The R statements are stated so that they combine with the proved `Batch2.ThmOrderCspR`
   (`thmOrderCspR`), `Batch1.LemPolynomialValuesR`, `Batch2.ThmDirectedR` (`thmDirectedR`) or
   directly with `thm:tandon` (`TandonHyp`, through `OrderInst.canon`);
-* **T** running time against an abstract `TimeModel` (stated and frozen, not to be proved until a
+* **T** running time against an abstract `TimeModel` (stated, not proved until a
   machine model instantiates `TimeModel`).
 
 Environments of batch 4 and their statements.

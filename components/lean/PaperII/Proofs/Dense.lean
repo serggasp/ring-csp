@@ -4,7 +4,6 @@ Paper II, `prop:dense` and the identities it uses: proofs of `PaperII.Batch2.Pro
 
 * Colourings (`card_const_colourings`): the maps `σ : V → [q]` that are constant on every edge of
   `A` correspond to the maps from the components of `(V, A)` to `[q]`; there are `q^{k(A)}`.
-  (Proved here under its own name; the parallel components prover has a related lemma.)
 * Potts: expand `Π_e (1 + b 1[σ_u = σ_v]) = Σ_A b^{|A|} 1[σ constant on A]` and count.
 * Tutte: termwise, using `k(E) ≤ k(A)` and `n ≤ |A| + k(A)` (every component of a graph with `c`
   vertices has at least `c - 1` edges).

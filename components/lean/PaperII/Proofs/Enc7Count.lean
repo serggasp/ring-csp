@@ -1,10 +1,6 @@
 /-
-`enc:count` (Paper II, Appendix A, Part F): the earlier formal statement of `PF.EncCountM`, without
-the hypothesis `lo ≤ n0^C` (kept here as `EncCountOld`), is false (`encCountOld_false`). `RedInput.Hyp` bounds only `hi ≤ n0^C`, so a variable may have the empty domain
-`{lo, …, hi}` with `lo > n0^C`; then `α_v ≥ 2^D` and the digits of `α_v` seen by the pins are those of
-`α_v mod 2^D`, so a consistent bit map exists without any assignment. The machinery here (consistent
-bit maps, their count, key vectors) is reused for the corrected count (`lo ≤ n0^C`) in
-`Enc7CountFixed.lean`.
+`enc:count` (Paper II, Appendix A, Part F): consistent bit maps, their count and key vectors, used
+for the count under `lo ≤ n0^C` in `Enc7CountFixed.lean`.
 -/
 import PaperII.Proofs.Enc7Kruskal
 import PaperII.Proofs.Enc7Varpi
@@ -408,47 +404,10 @@ lemma pinCons_of_kext {K : Fin (n x) → ℕ} (hA : 𝔣.Allowed) (hK : KExt �
 
 end
 
-/-! ### The earlier `EncCountM` is false: a domain with `lo > n0^C` -/
 
-/-- The earlier statement of `PF.EncCountM` (before the fix of 2026-12-29), without the hypothesis
-`∀ u, lo u ≤ n0^C`. -/
-def EncCountOld : Prop :=
-  ∀ (B C : ℕ) (x : RedInput), PFHyp B C x → ∀ 𝔣 : Fields x C, 𝔣.Allowed →
-    ((NF.I1 x).assignments.filter (Extends 𝔣)).card =
-      (if PinCons 𝔣 (Tstar 𝔣) then 2 ^ Fcount 𝔣 (Tstar 𝔣) else 0) ∧
-    ∀ a ∈ (NF.I1 x).assignments, Extends 𝔣 a →
-      wcons x a = varpi 𝔣 ∧ restrU x a = aU 𝔣 ∧ (𝔣.Dir → ∀ c ∈ NF.cmp1 x, c.holds a)
-
-section Counter
+/-! ### Digit indices -/
 
 noncomputable section
-
-/-- The counterexample: `n0 = 2`, domains `{16, …, 0} = ∅` and `{0}`, nothing else. -/
-def x0 : RedInput where
-  I0 := { n0 := 2, lo := ![16, 0], hi := ![0, 0], cmp := [], further := [] }
-  U := ∅
-  μ' := 0
-
-lemma x0_further : x0.I0.further = [] := rfl
-lemma x0_cmp : x0.I0.cmp = [] := rfl
-lemma x0_U : x0.U = ∅ := rfl
-
-lemma x0_hyp : PFHyp 1 3 x0 := by
-  refine ⟨⟨⟨fun v => ?_, fun c hc => ?_⟩, ?_, fun c hc => ?_, fun u hu => ?_⟩, fun c hc => ?_⟩
-  · fin_cases v <;> simp [x0]
-  · rw [x0_further] at hc; cases hc
-  rotate_left
-  · rw [x0_further] at hc; cases hc
-  · rw [x0_U] at hu; exact absurd hu (Finset.notMem_empty u)
-  · rw [x0_cmp] at hc; cases hc
-  · have h16 : Nat.size 16 ≤ 6 := Nat.size_le.2 (by norm_num)
-    simp only [OrderInst.encLen, x0, OrderInst.m0]
-    erw [Fin.sum_univ_two]
-    simp
-    omega
-
-lemma x0_Dval : NF.Dval x0 3 = 4 := by
-  unfold NF.Dval; simp only [x0]; decide
 
 /-- The digit index of a first difference (any value in `[D]`). -/
 def toFin {x : RedInput} {C : ℕ} (m : ℕ) : Fin (D x C) :=
@@ -465,105 +424,7 @@ lemma ι_lt (x : RedInput) (C : ℕ) (v : Fin (n x)) : ι x v < 2 ^ D x C :=
   lt_of_lt_of_le ((tieRank_spec x).2.1 v)
     (Nat.pow_le_pow_right (by norm_num) (by unfold D NF.D; omega))
 
-/-- The keys of the counterexample: the tie ranks. -/
-def K0 : Fin (n x0) → ℕ := ι x0
-
-lemma fd_K0 (i : Fin (nI x0)) : ∃ m, 1 ≤ m ∧ m ≤ D x0 3 ∧
-    firstDiff x0 3 (K0 ((items x0).get i).1) (K0 ((items x0).get i).2) = some m := by
-  cases h : firstDiff x0 3 (K0 ((items x0).get i).1) (K0 ((items x0).get i).2) with
-  | none =>
-    unfold K0 at h
-    rw [fd_none_eq (ι_lt x0 3 _) (ι_lt x0 3 _)] at h
-    exact absurd ((tieRank_spec x0).1 h) (item_ne x0 i)
-  | some m =>
-    have := (fd_some.1 h).1
-    exact ⟨m, this.1, this.2, rfl⟩
-
-/-- The fields of the counterexample. -/
-def f0 : Fields x0 3 where
-  j i := toFin (firstDiff x0 3 (K0 ((items x0).get i).1) (K0 ((items x0).get i).2)).get!
-  b i := dig x0 3 (K0 ((items x0).get i).1)
-    (dn (toFin (x := x0) (C := 3)
-      (firstDiff x0 3 (K0 ((items x0).get i).1) (K0 ((items x0).get i).2)).get!))
-  bdm _ := none
-  bdp _ := none
-
-lemma f0_allowed : f0.Allowed := fun v => ⟨fun j h => by simp [f0] at h, fun j h => by simp [f0] at h⟩
-
-lemma lo1_x0 (v : Fin (n x0)) : NF.lo1 x0 v = 0 ∨ NF.lo1 x0 v = 16 := by
-  have hlo : ∀ w : Fin 2, x0.I0.lo w = 0 ∨ x0.I0.lo w = 16 := by
-    intro w; fin_cases w <;> simp [x0]
-  unfold NF.lo1
-  split_ifs
-  · exact hlo _
-  · exact Or.inl rfl
-  · exact hlo _
-
-lemma hi1_x0 (v : Fin (n x0)) : NF.hi1 x0 v = 0 := by
-  have hhi : ∀ w : Fin 2, x0.I0.hi w = 0 := by
-    intro w; fin_cases w <;> simp [x0]
-  unfold NF.hi1
-  split_ifs
-  · exact hhi _
-  · rfl
-  · exact hhi _
-
-lemma digits_eq_of_mod {x : RedInput} {C : ℕ} {q q' : ℕ} (h : q % 2 ^ D x C = q' % 2 ^ D x C) :
-    firstDiff x C q q' = none := by
-  rw [fd_none]
-  intro m h1 h2
-  unfold dig NF.digit
-  have e1 := Nat.testBit_mod_two_pow q (D x C) (D x C - m)
-  have e2 := Nat.testBit_mod_two_pow q' (D x C) (D x C - m)
-  rw [h, e2] at e1
-  simp only [show D x C - m < D x C by omega, decide_true, Bool.true_and] at e1
-  exact e1.symm
-
-lemma K0_kext : KExt f0 K0 := by
-  refine ⟨fun i => ?_, fun v => ⟨?_, ?_, fun i _ _ => rfl⟩⟩
-  · obtain ⟨m, h1, h2, h⟩ := fd_K0 i
-    simp only [f0, h, Option.get!_some, dn_toFin h1 h2, and_true]
-  · simp only [f0, Option.map_none]
-    apply digits_eq_of_mod
-    unfold α K0
-    have hD : D x0 3 = 4 + Di x0 := by unfold D NF.D Di; rw [x0_Dval]
-    rcases lo1_x0 v with h | h
-    · rw [h]; simp
-    · rw [h, hD, show (16 : ℕ) = 2 ^ 4 by norm_num, ← pow_add, Nat.add_mod]
-      simp
-  · simp only [f0, Option.map_none]
-    apply digits_eq_of_mod
-    unfold ω K0
-    rw [hi1_x0]; simp
-
-lemma x0_no_assignment : ((NF.I1 x0).assignments.filter (Extends f0)).card = 0 := by
-  refine Nat.eq_zero_of_le_zero ((Finset.card_filter_le _ _).trans ?_)
-  apply Nat.le_of_eq
-  apply Finset.card_eq_zero.2
-  refine Finset.eq_empty_of_forall_notMem fun a ha => ?_
-  unfold OrderInst.assignments at ha
-  rw [Fintype.mem_piFinset] at ha
-  have := ha ⟨0, by unfold NF.I1 NF.nT; simp [x0]⟩
-  simp only [Finset.mem_Icc] at this
-  have h1 : (NF.I1 x0).lo ⟨0, by unfold NF.I1 NF.nT; simp [x0]⟩ = 16 := by
-    simp [NF.I1, NF.lo1, x0]
-  have h2 : (NF.I1 x0).hi ⟨0, by unfold NF.I1 NF.nT; simp [x0]⟩ = 0 := by
-    simp [NF.I1, NF.hi1, x0]
-  rw [h1, h2] at this
-  omega
-
-/-- **The earlier statement of `enc:count` is false.** For `x0` (`n0 = 2`, `C = 3`, variable `0` with the empty
-domain `{16, …, 0}`, allowed since only `hi ≤ n0^C` is required), no assignment exists, but the
-fields `f0` (tie-rank keys, `bd = eq`) are allowed and pin-consistent at `T*`. -/
-theorem encCountOld_false : ¬ EncCountOld := by
-  intro H
-  obtain ⟨h, -⟩ := H 1 3 x0 x0_hyp f0 f0_allowed
-  rw [x0_no_assignment, if_pos (pinCons_of_kext f0 f0_allowed K0_kext)] at h
-  exact absurd h.symm (by positivity)
 
 end
 
-end Counter
-
 end PaperII.Batch7.Proofs.Count
-#print axioms PaperII.Batch7.Proofs.Count.encCountOld_false

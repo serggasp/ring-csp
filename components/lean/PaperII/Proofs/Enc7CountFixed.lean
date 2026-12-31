@@ -1,8 +1,7 @@
 /-
-`enc:count` corrected (Paper II, Appendix A, Part F): the bijection between the assignments
+`enc:count` (Paper II, Appendix A, Part F): the bijection between the assignments
 extending allowed fields and the consistent bit maps, under `lo ≤ n0^C` (`count_fixed`), and the
 values of an extending assignment (`count_values`). Together: `encCountM_of_lo : PF.EncCountM`.
-The earlier statement without `lo ≤ n0^C` is false (`Enc7Count.lean`, `encCountOld_false`).
 -/
 import PaperII.Proofs.Enc7Count
 import PaperII.Proofs.Enc6Keys
@@ -410,7 +409,7 @@ lemma card_extends {B : ℕ} (hH : x.Hyp B C) (hlo : ∀ u, x.I0.lo u ≤ x.I0.n
       exact ⟨hK.1, fun v => ⟨(hle v).1, (hle v).2, (hK.2 v).1, (hK.2 v).2.1⟩⟩
     · rw [hk, chiOf_Kof 𝔣 hχ]
 
-/-- **The count of `enc:count`, corrected**: with every lower end `lo ≤ n0^C` (the paper's
+/-- **The count of `enc:count`**: with every lower end `lo ≤ n0^C` (the paper's
 "domains in `{0, …, n0^C}`"). -/
 theorem count_fixed {B : ℕ} (hH : x.Hyp B C) (hlo : ∀ u, x.I0.lo u ≤ x.I0.n0 ^ C)
     (hA : 𝔣.Allowed) :

@@ -1,15 +1,13 @@
 /-
-Paper II (`../paper/main.tex`, statements as at): the named
+Paper II (`../paper/main.tex`): the named
 proposition for `thm:tandon-width` that batch 2 uses as a hypothesis.
 
-Status: **draft, written with batch 2**. `thm:tandon-width` belongs to batch 5, which will review
-and freeze its statement. Batch 2 needs a name for it now, because the first bounds of
+`thm:tandon-width` is stated in batch 5. Batch 2 needs a name for it, because the first bounds of
 `thm:components-clauses` and `cor:directed-clauses` (and the bounds of `lem:vertex-encoding` (ii)
 for `k ≥ 3`) go through `cor:components-width`/`cor:directed-width`, hence through
 `thm:tandon-width` (paper, start of `sec:wide`). The batch-2 statements that depend on it take
-`ThmTandonWidthT M` as an explicit hypothesis, exactly like `TandonHyp M`. Batch 5 may restate
-`thm:tandon-width`; if its approved statement differs from `ThmTandonWidthT`, it must also prove
-`its statement → ThmTandonWidthT M`, so that the batch-2 statements stay meaningful.
+`ThmTandonWidthT M` as an explicit hypothesis, exactly like `TandonHyp M`. Batch 5 proves that its
+statement of `thm:tandon-width` implies `ThmTandonWidthT M` (`ThmTandonWidthFullImpliesT`).
 
 Modelling, as in `Batch1.LemNetworkTime` (DESIGN.md §2.3 finite inputs, §2.4 tier T):
 * the input is a *description*, a binary word `x` (finite inputs, DESIGN.md §2.3), of length
@@ -131,8 +129,7 @@ end WideDescs
 
 /-- **thm:tandon-width** (order constraints and wide constraints), both time bounds, as the named
 proposition used by batch 2. Tier **T**. Does not depend on `TandonHyp` (paper: its proof uses
-neither `thm:tandon` nor Tandon's theorem). Draft; to be reviewed and frozen with batch 5 (see the
-file header).
+neither `thm:tandon` nor Tandon's theorem). See the file header for its relation to batch 5.
 
 Paper: "Let `B ≥ 1` and `C ≥ 1` be fixed. Let `𝓘` be an instance as in def:wide with determined
 auxiliary variables and `n0` integer variables, each with an interval of integers between `0` and
@@ -163,7 +160,7 @@ variables take values in `{0,1}` (the domain of these variables), as in the pape
 scope, the domain sizes … and `q_c`", and the order part "with a binary encoding", are modelled by
 the skeleton `WideDescs.skel`, computable from the word in time `K' (n0+L+1)^c`. Without it the
 structure could be an arbitrary (uncomputable) function of the description, and the statement would
-fail in every honest model (counterexample of review B, excluded in `Batch2Sanity`).
+fail in every honest model (a degenerate family, excluded in `Batch2Sanity`).
 
 Batch 5 must use these `skelProblem`/`evalProblem`/`zProblem` types, or prove that its statement
 implies this one (through `TimeModel.mono`). -/

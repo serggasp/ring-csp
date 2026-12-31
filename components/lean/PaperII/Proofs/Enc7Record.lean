@@ -2,7 +2,7 @@
 `enc:record-fixed` (Paper II, Appendix A, Part F): the record identity of the copy graph,
 `PF.EncRecordFixedM`. If some domain is empty, both sides vanish (the twin constraint of that
 variable has an empty box, so `ϖ(𝔣) = 0` for all fields); otherwise every `lo ≤ hi ≤ n0^C` and the
-corrected count `count_fixed` applies. Does not depend on `TandonHyp`.
+count `count_fixed` applies. Does not depend on `TandonHyp`.
 -/
 import PaperII.Proofs.Enc7CountFixed
 

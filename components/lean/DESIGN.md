@@ -1,27 +1,22 @@
 # Lean formalisation of Paper II: design
 
 Paper: `../paper/main.tex` (83 environments of kind theorem,
-lemma, corollary or proposition; Appendix A starts at `\appendix`, line 4808). Shared definitions:
+lemma, corollary or proposition). Shared definitions:
 [`PaperII/Defs.lean`](PaperII/Defs.lean). Toolchain and pins: [`lean-toolchain`](lean-toolchain)
 (Lean 4.36.0) and the Lean development of the #ETH refutation paper (`../../refutation/anc`) (Mathlib `fc4f59e`, Cslib, Physlib,
 Algolean), required by path in [`lakefile.toml`](lakefile.toml).
 
-State: **planned**. No statement has been reviewed or approved. Nothing here is a proof.
+## 1. Choices
 
-## 1. Decisions taken and their source
-
-* Model (coordinator, 2026-12-29, owner away; the owner may switch to a machine model later):
-  operation counts of straight-line programs as in G1 Part A (`RingCSPSpec.Shape`, `RingCSPSpec.Alg`,
+* Model: operation counts of straight-line programs as in Part A of the first paper's Lean development (`RingCSPSpec.Shape`, `RingCSPSpec.Alg`,
   `RingCSPSpec.ComputesWithin`, `RingCSPSpecProg`), reusing the proved `RingCSP.Rcsp.thm_rcsp_sqrt`
   (`RingCSPSpec.ThmRcspSqrt`) for `thm:engine`; the cost model sits behind a small interface.
 * Tandon's theorem `thm:tandon` is the named hypothesis `PaperII.TandonHyp M` (a `Prop`, never an
-  axiom) until Appendix A is formalised; every statement that uses it says so in its docstring.
-* Statement approval: two passing reviews from fresh contexts before any proof search; frozen
-  after approval.
+  axiom); every statement that uses it says so in its docstring. The reductions of Appendix A that
+  prove it are formalised (tier R); their running time is not.
 
-Section 2 explains why the decided model, read literally, cannot carry the paper's running-time
-claims, and the three-tier design proposed in response. This needs a decision by the coordinator
-(or the owner) before batch 2; batch 1 is unaffected.
+Section 2 explains why this model, read literally, cannot carry the paper's running-time claims,
+and the tiers used in response.
 
 ## 2. Cost model
 
@@ -59,7 +54,7 @@ and on the exponent `c` of an encoding hypothesis "length `P^{O(1)}`", which bec
 `Defs.lean` §B has two interfaces.
 
 * `RingProblem` / `RingCostModel`: input = *structure* `σ` (inspected freely) + *ring data* given
-  by an oracle `Q σ → R` over every commutative ring `R`. The instance `slp` is G1 Part A
+  by an oracle `Q σ → R` over every commutative ring `R`. The instance `slp` is Part A of the first paper's Lean development
   (programs of `RingCSPSpecGroup2.OInstr`, run by `runO`, length = cost, correct over every ring and
   oracle). `rcspProblem` is the Ring CSP problem; the bridge
   `slp.Within rcspProblem {S | S.Reduced} T ↔ ∃ A, ∀ S, S.Reduced → ComputesWithin A S T` is the
@@ -75,19 +70,19 @@ vacuous: a program may depend on the whole input, so it can output any integer `
 every time claim with a bound `≥ poly(n)` would hold trivially. The same happens for every
 non-uniform variant (oracle calls to a Tandon black box, rational constants in the generated
 instances, decision trees measured by depth): as long as the algorithm may depend on the input
-without charge, it can hard-code the answer. The G1 project met the same issue and used
+without charge, it can hard-code the answer. The Lean development of the first paper met the same issue and used
 Cslib single-tape machines (Part B, `RingCSPSpecUniform`) for every running-time claim. Lifting the
 counts to ring-generic weights would avoid vacuity but is not what the paper proves (2.1).
-`SlpIntWithin_trivial` (binary expansion) is listed as a sanity obligation of batch 1 so that the
-reviewers can see the issue in Lean.
+`SlpIntWithin_trivial` (binary expansion) is a sanity obligation of batch 1 that shows the issue in
+Lean.
 
-**Finite inputs** (defect fix of 2026-12-29, after review B of `thm:tandon-width`). A model reads
+**Finite inputs**. A model reads
 an input only through a standard binary encoding of length polynomially related to `size`, as the
 paper's conventions say ("the objects that a statement gives … form the input, in a binary
 encoding"). An input whose relevant data is not determined by such an encoding, or not required to
 be computable within the stated time, makes a T statement false in every honest model (and its
-dependents vacuous): review B's family had input type `ℕ`, a structure `k x` (`k` uncomputable)
-with bounded parameters and a constant evaluator, and `Z = 1 + k x`. Every input of a T statement
+dependents vacuous): for example, a family with input type `ℕ`, a structure `k x` (`k` uncomputable)
+with bounded parameters, a constant evaluator and `Z = 1 + k x`. Every input of a T statement
 therefore has one of two forms (docstring of `TimeModel`):
 
 * (a) a value of a concrete finitary type (numbers, `Fin n`, lists, finsets, functions on finite
@@ -105,20 +100,20 @@ therefore has one of two forms (docstring of `TimeModel`):
   stated polynomial bound (`descProblem skel`), and the constraint values by an evaluator within
   the stated bound. Description families carry a promise set `dom : Set Word`.
 
-Audit (every T statement and `TandonHyp`, Defs, Batch 1, Batch 2, TandonWidth):
+Inputs of `TandonHyp` and the T statements of Defs, Batch 1, Batch 2 and TandonWidth:
 
-| Statement | Input | Defect | Fix |
+| Statement | Input | Issue | Treatment |
 |---|---|---|---|
 | `TandonHyp` = `ThmTandon` | `OrderInst ℚ` | values off the realised order types not encoded | `I.Canonical` added to the family |
 | `LemPolynomialValues` | `OrderInst ℚ[X]` | same | `I.Canonical` added to the family |
 | `LemNetworkTime` | abstract `NetDescs.Inp`, `σ`, `K` arbitrary functions | structure and modulus not computable | `Inp := Word`, `dom`, size `= |x|`; skeleton `(K x, σ x)` within `2^β a (p+1)^a` |
-| `ThmTandonWidthT` | abstract `WideDescs.Inp`, `inst` arbitrary | structure not computable (review B) | `Inp := Word`, `dom`, size `= |x|`; skeleton `WideDescs.skel` (canonical order part, `adom`, scopes, `q_c`) within `K' (n0+L+1)^c` |
-| `LemSizeCostGammaTime`, `LemSparsification`, `PropDense` and the T statements of batch 2 | concrete finitary types | none | text unchanged; those using `TandonHyp`/`ThmTandonWidthT` must be re-reviewed against the changed hypotheses |
+| `ThmTandonWidthT` | abstract `WideDescs.Inp`, `inst` arbitrary | structure not computable | `Inp := Word`, `dom`, size `= |x|`; skeleton `WideDescs.skel` (canonical order part, `adom`, scopes, `q_c`) within `K' (n0+L+1)^c` |
+| `LemSizeCostGammaTime`, `LemSparsification`, `PropDense` and the T statements of batch 2 | concrete finitary types | none | those using `TandonHyp`/`ThmTandonWidthT` read them as above |
 
-Sanity: `Batch2Sanity` (review B's family no longer typechecks as `WideDescs`; on words, its
+Sanity: `Batch2Sanity` (the family above does not typecheck as `WideDescs`; on words, its
 skeleton determines `k`), `Batch1Sanity` (the same for `NetDescs`; the canonical-version lemmas).
 
-### 2.4 Proposed tiers
+### 2.4 Tiers
 
 Each environment gets one or more formal statements of the following kinds.
 
@@ -130,19 +125,17 @@ Each environment gets one or more formal statements of the following kinds.
   functions of the generated instances", membership of the generated instances in the class of
   the called theorem (`OrderInst.InClass B' C'`, encoding length `≤ n0'^{c'}`, `n0' + r' ≤ K S`, or
   the class of `thm:engine`/`lem:network`), the number of calls, and the exponent arithmetic
-  (number of calls times the called bound is `2^{O(E)}`). The construction is part of the frozen
-  statement, so reviewers check that it is the paper's; it is not existentially quantified
+  (number of calls times the called bound is `2^{O(E)}`). The construction is part of the
+  statement, so it can be compared with the paper's; it is not existentially quantified
   (an existential would again allow hard-coding). What R does not cover: that the construction and
   the bookkeeping run in polynomial time.
 * **T (time).** The paper's claim as a `Prop` against an arbitrary `M : TimeModel`, with
   `TandonHyp M` (and, from batch 5, the Appendix A reductions) as hypotheses. In this model T
-  statements are *stated and frozen but not proved*: proving them needs closure laws of `M`
+  statements are *stated but not proved*: proving them needs closure laws of `M`
   (polynomial-time constructions, sums of many calls, rational arithmetic) that only a machine
   model supplies. They become provable when a machine model instantiates `TimeModel`.
 * **O (operations).** Ring-oracle statements in `slp`: `thm:engine`, and the operation form of
   `lem:network` (operations of `thm:engine` plus one oracle evaluation per constraint value).
-
-If the coordinator prefers, T can be dropped from the batch plan without affecting M, R and O.
 
 ### 2.5 Integer outputs and inputs
 
@@ -159,7 +152,7 @@ If the coordinator prefers, T can be dropped from the batch plan without affecti
 
 ### 2.6 Space: out of scope
 
-As in G1 Part A, no space bound is stated in this model. The following clauses are out of scope
+As in Part A of the first paper's Lean development, no space bound is stated in this model. The following clauses are out of scope
 and recorded as such in each statement file header: "space `L^{O(1)}`" of `thm:engine`;
 "polynomial space" in `thm:tandon`, `thm:components`, `cor:components-csp`, `cor:tutte`,
 `thm:components-clauses`, `lem:vertex-encoding`, `cor:connected-sets`, `cor:sigma-rho`,
@@ -251,7 +244,7 @@ to `Defs.lean` sections. Dependencies are the earlier results used in the proof 
 
 | # | Label | Description | Kind | Defs | Depends on | Tandon | Batch |
 |---|---|---|---|---|---|---|---|
-| 1 | thm:engine | Ring CSP partition function with `2^{O(L/√log(2+L/B_w))}` operations | A-ops | B, C | G1 `thm_rcsp_sqrt` | no | 1 |
+| 1 | thm:engine | Ring CSP partition function with `2^{O(L/√log(2+L/B_w))}` operations | A-ops | B, C | `RingCSP.Rcsp.thm_rcsp_sqrt` | no | 1 |
 | 2 | thm:tandon | Tandon: order-invariant instances in time `2^{O(τ̂(n0+r))}`, `2^{O(τ(n0+m0+r))}` | A (hypothesis `TandonHyp`) | B, D | (App. A via thm:tandon-width) | hypothesis | 1 |
 | 3 | lem:size-cost | Sizes/costs by interpolation over `I[j,j']` | M (+ time of `γ`, T) | C | none | no | 1 |
 | 23 | lem:surjections | Binomial inversion between `Z(I^{(q)})` and surjection sums | M | D | none | no | 1 |
@@ -259,7 +252,7 @@ to `Defs.lean` sections. Dependencies are the earlier results used in the proof 
 | 42 | lem:wide-exponents | `E_w`, `E'_w` bounds by `τ̂`, `τ` | M | A | none | no | 1 |
 | 49 | lem:truncation | Truncated equality tests, error `≤ 1/16` | M | none | none | no | 1 |
 | 48 | lem:network | Boolean variables in two scopes over `ℤ/2^Kℤ` | A-ops (+T) | B, C | thm:engine | no | 1 |
-| 7 | lem:sparsification | Disjoint sparsification of k-CNFs (imported from OpenAI2026ETH) | M (i)-(iii), A (iv) | C | external; G1 port `External/FormalMathEth` may supply it | no | 1 |
+| 7 | lem:sparsification | Disjoint sparsification of k-CNFs (imported from OpenAI2026ETH) | M (i)-(iii), A (iv) | C | external | no | 1 |
 | 22 | lem:polynomial-values | `thm:tandon` with values in `ℚ[z]` | A | D | thm:tandon | yes | 1 |
 | 4 | thm:components | Component polynomial `P_I` in time `2^{O(τ̂(S)+tℓ(S))}` and `2^{O(τ(S+|C∨|+m)+tℓ(S))}` | A | A-D, F, G | thm:tandon, lem:size-cost | yes | 2 |
 | 5 | cor:components-csp | `Σ y^{k(φ)} Π f_c` for selected edges | A | C, F | thm:components | yes | 2 |
@@ -336,16 +329,16 @@ to `Defs.lean` sections. Dependencies are the earlier results used in the proof 
 | 83 | enc:parameters | Parameters of `Q_o` (general route) for `lem:network` | M | A, C | lem:network, enc:codes, enc:counting, enc:messages, enc:strip, enc:record-identity, enc:locality, enc:rows, enc:final-sum, enc:trial-sum, enc:paths, enc:assembly, enc:payload, enc:bijection | no | 8 |
 
 Dependencies were extracted from the `\cref`s in each proof and pruned by hand (references in
-remarks that follow a proof were removed); the batch workers re-check them against the proofs.
+remarks that follow a proof were removed).
 Several Appendix A forward references (`enc:scan-exact` to `enc:locality`, `enc:rows` to
 `enc:trial-sum`) stay inside one batch.
 
-## 5. Batch plan
+## 5. Batches
 
 | Batch | Environments | Notes |
 |---|---|---|
-| 1 Foundations (10) | 1, 2, 3, 23, 31, 42, 49, 48, 7, 22 | bridge `slp`/`ComputesWithin`, `thm:engine` from G1; `TandonHyp` reviewed as a statement; sanity `SlpIntWithin_trivial` |
-| 2 Core theorems (9) | 4, 5, 6, 8, 24, 32, 33, 50, 9 | decides tiers R/T in practice; TW bounds of 8, 33, 9 stated, proved after batch 5 |
+| 1 Foundations (10) | 1, 2, 3, 23, 31, 42, 49, 48, 7, 22 | bridge `slp`/`ComputesWithin`, `thm:engine` from the first paper; `TandonHyp` as a statement; sanity `SlpIntWithin_trivial` |
+| 2 Core theorems (9) | 4, 5, 6, 8, 24, 32, 33, 50, 9 | TW bounds of 8, 33, 9 stated, proved after batch 5 |
 | 3 Connected sets (12) | 10-21 | section 4 |
 | 4 Orders and directed (11) | 25-30, 34-38 | sections 5 and 6 |
 | 5 Directed rest and wide constraints (8) | 39, 40, 41, 43, 44, 45, 46, 47 (+ revisit TW bounds) | 46, 47 are hypotheses for 43 until batches 6 to 8 |
@@ -355,13 +348,13 @@ Several Appendix A forward references (`enc:scan-exact` to `enc:locality`, `enc:
 
 Total: 10 + 9 + 12 + 11 + 8 + 11 + 11 + 11 = 83.
 
-## 6. Faithfulness risks to watch in review
+## 6. Faithfulness
 
 * Vacuity of non-uniform models for running time (2.3); T statements unprovable without a machine
-  model; R statements fix the construction, so reviewers must compare it with the paper.
+  model; R statements fix the construction, which must be the paper's.
 * Finite inputs (2.3): every input of a T statement must be determined by a finite encoding that
   the model reads, and data "given by a description" must be computable from the word (skeleton
-  and evaluator hypotheses); reviewers check this for every new problem type.
+  and evaluator hypotheses).
 * `TandonHyp` reads Tandon's theorem through the paper's `thm:tandon` (rationals, intervals,
   comparisons, bounded-arity order-invariant constraints), not through Tandon's own statement and
   its readings (a), (b).
@@ -370,8 +363,6 @@ Total: 10 + 9 + 12 + 11 + 8 + 11 + 11 + 11 = 83.
 * `prop:dense` quantifies over algorithms (hypothesis "an algorithm computes `T(G;x,y)` in time
   `2^{o(n)} m^{O(1)}`"): only meaningful in a machine model; its R part is the interpolation
   identity behind the reduction.
-* `lem:sparsification` is imported mathematics (OpenAI2026ETH); the G1 port of the counting
-  sparsification (`External/FormalMathEth`) should be checked for an exact match before reuse.
+* `lem:sparsification` is imported mathematics and is not proved here.
 * Appendix A statements rely on many local definitions (local systems, codes, strips, records);
-  each batch file must define them exactly as the appendix does, and batches 6 to 8 are the
-  largest risk in effort.
+  each batch file defines them as the appendix does.

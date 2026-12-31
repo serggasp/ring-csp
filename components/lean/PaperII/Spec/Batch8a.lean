@@ -1,6 +1,5 @@
 /-
-Paper II (`../paper/main.tex`, Appendix A, Part G "the general route", lines 7043-8036
-of the working tree of 2026-12-29): draft statements of batch 8, part a (G.1: records).
+Paper II (`../paper/main.tex`, Appendix A, Part G "the general route"): statements of batch 8, part a (G.1: records).
 
 Statements only (`def … : Prop`) and the constructions they mention; no proofs of the paper's
 results. Tiers as in `../../DESIGN.md` §2.4: **M** mathematics, **R** reduction correctness. Nothing
@@ -366,17 +365,14 @@ exterior branches of length at most `c n / ℓ`, for every `KeyData` with `Good`
 large). The `O` of `H_ext = O(n/ℓ)` depends on the `O` of `D = O(ℓ)`, as in
 `CheckProgM`, `RowsM`, `LocalityM` (`∀ cD, ∃ c`).
 
-Change (2026-12-29, needs two new reviews): the hypothesis `ℓ ≤ n` became `ℓ² ≤ n`. The earlier
-statement is false (`H_ext ≥ 3 log₂(n+1)` beats `c n/ℓ` at `n = ℓ`); it is kept verbatim as
-`StripOld` in `Proofs/Enc8StripFalse.lean` with the refutation `not_stripOld`. Downstream (Part G,
+The hypothesis is `ℓ² ≤ n`: with `ℓ ≤ n` the statement is false (`H_ext ≥ 3 log₂(n+1)` beats
+`c n/ℓ` at `n = ℓ`). Downstream (Part G,
 `Δ_s = ℓ²`, `n = 2n_0+1`, `N = n_0 + r ≤ n_0 + n_0^C`, `ℓ = ⌈log₂(N+2)⌉ = O(log n_0)`) supplies
 `ℓ² ≤ n` once `N ≥ N_*`.
 
-Change (2026-12-29, second, needs two new reviews): the constant `c` of the conclusion now depends
-on the constant `cD` of the hypotheses `D ≤ cD ℓ`, `n ≤ 2^{cD ℓ}` (`∀ cD, ∃ c`). With one `c` for
-both the statement is false (`D = ⌊cℓ⌋`, `n = ℓ²` give `H_ext ≥ 2D > c n/ℓ`); that version is kept
-verbatim as `StripSameConst` in `Proofs/Enc8StripConst.lean` with the refutation
-`not_stripSameConst`.
+The constant `c` of the conclusion depends on the constant `cD` of the hypotheses `D ≤ cD ℓ`,
+`n ≤ 2^{cD ℓ}` (`∀ cD, ∃ c`). With one `c` for both the statement is false (`D = ⌊cℓ⌋`, `n = ℓ²`
+give `H_ext ≥ 2D > c n/ℓ`).
 
 Deviations. The phrase "`log₂ n = O(ℓ)`" of the proof is the hypothesis `n ≤ 2^{c ℓ}` (true for
 `𝓘_1`, `n = 2n_0+1 ≤ 2N+1`, `ℓ = ⌈log₂(N+2)⌉`). -/

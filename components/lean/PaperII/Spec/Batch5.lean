@@ -1,12 +1,10 @@
 /-
 Paper II (`../paper/main.tex`; `sec:wide` and the statements `enc:reduction-fixed`,
-`enc:reduction` of Appendix A as typeset by `\encstatements`; text checked against the working tree
-of 2026-12-29, statements unchanged since): draft statements of batch 5.
+`enc:reduction` of Appendix A as typeset by `\encstatements`): statements of batch 5.
 
 Statements only (`def … : Prop`) and the constructions they mention; no proofs. Tiers as in
 `../../DESIGN.md` §2.4 and `Batch1.lean`: **M** mathematics, **R** reduction correctness (the paper's
-construction defined explicitly), **T** running time against an abstract `TimeModel` (stated and
-frozen, not provable until a machine model instantiates `TimeModel`).
+construction defined explicitly), **T** running time against an abstract `TimeModel` (stated, not provable until a machine model instantiates `TimeModel`).
 
 Environments of batch 5 and their statements.
 
@@ -30,7 +28,7 @@ thm:tandon-width follow its proof step by step; `TWCountFixedR`/`TWCountGenR` ta
 hypotheses on a given reduction, so that together with `TWNormalFormR`, `TWZeroOneR`, `TWScaleR`, `TWBlocksR`, `TWIntegerBoundR`,
 `TWPrimesM` it gives `q_𝓘 Z(𝓘)` from the outputs of the reductions, and `TWBlockCountM`,
 `TWParamsM` give the exponent arithmetic of the running time. `ThmTandonWidthFull` (T) implies the
-approved hypothesis `ThmTandonWidthT` (`ThmTandonWidthFullImpliesT`, a projection);
+hypothesis `ThmTandonWidthT` (`ThmTandonWidthFullImpliesT`, a projection);
 `ThmTandonWidthFromAppendixA M` and `TandonFromAppendixA M` (functions of the model, to be proved
 for a concrete machine model) state that the reductions,
 lem:network (and lem:truncation) give thm:tandon-width and `TandonHyp`.
@@ -1046,7 +1044,7 @@ def ThmTandonWidthFull (M : TimeModel) : Prop :=
           (fun x => (2 : ℝ) ^ (K * (tau (D.S x + (D.inst x).ord.m0) +
             D.L x / Real.sqrt (Real.logb 2 (2 + D.L x)) + 1)))
 
-/-- **Link (a)**: the full statement implies the approved hypothesis `ThmTandonWidthT` used by
+/-- **Link (a)**: the full statement implies the hypothesis `ThmTandonWidthT` used by
 batches 2 and 3. Provable now (projection). -/
 def ThmTandonWidthFullImpliesT : Prop := ∀ M : TimeModel, ThmTandonWidthFull M → ThmTandonWidthT M
 
@@ -1687,7 +1685,7 @@ def LemVertexEncodingIIIFull (M : TimeModel) : Prop :=
       M.Within D.phiProblem (D.family C) (fun e => (2 : ℝ) ^ (K * (EW'r (D.data e.1).S'
         (D.data e.1).S (D.data e.1).L (D.data e.1).Bw + D.t e.1 * ell (D.data e.1).S + 1)))
 
-/-- **Link (b)**: the full (iii) implies the approved table form `VEWide.LemVertexEncodingIIIT` used by
+/-- **Link (b)**: the full (iii) implies the table form `VEWide.LemVertexEncodingIIIT` used by
 batch 3. Tier **T**: a family of table-given data is turned into descriptions (the table of a wide
 constraint is a description from which `q_c`, a common denominator, and the values are computed in
 polynomial time), which needs closure laws of a machine model; not provable for an abstract

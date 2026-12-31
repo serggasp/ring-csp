@@ -196,7 +196,7 @@ example : (Finset.univ.filter fun φ : Fin (mdEx.base 0).D.I.nX → Bool =>
 /-- `S ≤ 7N + b + Br`. -/
 example : (mdEx.inst 0 1 1).S ≤ 7 * mdEx.N := by decide
 
-/-- `mdEx` with one restriction of empty scope (the case of review B): one padding variable `z_1` and
+/-- `mdEx` with one restriction of empty scope (a degenerate case): one padding variable `z_1` and
 the clause `z_1 ∨ z_1`, so `S` counts the restriction. -/
 def mdEx1 : ModeData := ⟨1, fun _ => 2, 0, [], [⟨∅, fun _ => 1⟩], [], fun p => p.2⟩
 

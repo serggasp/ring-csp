@@ -1,6 +1,5 @@
 /-
-Paper II (`../paper/main.tex`, Appendix A, Part G, lines 7638-7889 and 8426-8657 of the
-working tree of 2026-12-29): draft statements of batch 8, part c: the instance data of Part G read
+Paper II (`../paper/main.tex`, Appendix A, Part G): statements of batch 8, part c: the instance data of Part G read
 off a reduction input, the copy graph of a record (`enc:def-copy`), the record identity, locality
 and sizes, final terms and the rounding identity.
 

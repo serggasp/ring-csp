@@ -1,7 +1,7 @@
 /-
 Paper II, batch 1 proofs: `lem:network`, operation form (`LemNetworkOps`), from `thm:engine`.
 
-Construction (the paper's proof): the nonempty scopes become the constraints of a G1 shape with
+Construction (the paper's proof): the nonempty scopes become the constraints of a RingCSP shape with
 Boolean domains, and every variable gets a further unary constraint with value `1` (this pays the
 factor `2` of a variable in no scope and makes the shape `PaperReduced`); the engine program is
 translated instruction by instruction, and the values of the constraints with empty scope are
@@ -82,7 +82,7 @@ def E : List (Fin σ.scopes.length) :=
 def Emp : List (Fin σ.scopes.length) :=
   (List.finRange σ.scopes.length).filter fun i => decide ¬ (σ.scopes.get i).Nonempty
 
-/-- The G1 shape of a Boolean instance: the nonempty scopes, then a unary constraint on every
+/-- The RingCSP shape of a Boolean instance: the nonempty scopes, then a unary constraint on every
 variable (value `1`). -/
 def shape : Shape where
   n := σ.nX
@@ -96,13 +96,13 @@ lemma shape_scope_lt (j : Fin (shape σ).m) (h : (j : ℕ) < (E σ).length) :
     (shape σ).scope j = σ.scopes.get ((E σ).get ⟨j, h⟩) := by
   simp [shape, h]
 
-/-- Constraint values of the G1 shape from the Boolean oracle. -/
+/-- Constraint values of the RingCSP shape from the Boolean oracle. -/
 def fns (R : Type) [CommRing R] (h : boolShapeProblem.Q σ → R) : Fns (shape σ) R :=
   fun j y => if hj : (j : ℕ) < (E σ).length then
       h ⟨(E σ).get ⟨j, hj⟩, fun x => finTwoEquiv (y ⟨x.1, by rw [shape_scope_lt σ j hj]; exact x.2⟩)⟩
     else 1
 
-/-- Translation of the instructions of the G1 program. -/
+/-- Translation of the instructions of the RingCSP program. -/
 def tr : Instr (shape σ) → OInstr (boolShapeProblem.Q σ)
   | .zero => .zero
   | .one => .one

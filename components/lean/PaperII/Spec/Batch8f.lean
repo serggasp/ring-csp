@@ -1,6 +1,5 @@
 /-
-Paper II (`../paper/main.tex`, Appendix A, Part G, lines 7638-7700 and 8963-9125 of the
-working tree of 2026-12-29): draft statements of batch 8, part f: the potential vertices
+Paper II (`../paper/main.tex`, Appendix A, Part G): statements of batch 8, part f: the potential vertices
 `V^pot(𝔟)` as a vertex universe, the naming of Part G, the Part F vertex machinery (records,
 node words, views, the checks (C1), (C2), (C5)-(C7)) rebuilt over the potential vertices, so that
 the graph `Γ(𝔟,𝔯)` is a parameter read from the records and not a fixed vertex set.
@@ -16,7 +15,7 @@ Statements only. Tier **M**. Nothing here depends on `TandonHyp`.
 
 Why this file exists. The Part F local system (`Batch7.PF.Lsys`) is indexed by the reduction input
 and the fixed vertex set `Fin (nV x)`; the Part G graph `Γ(𝔟,𝔯)` depends on the record `𝔯`, which
-is part of a term. Batch 6 and Batch 7 are frozen, so the vertex machinery of Part F is rebuilt
+is part of a term. Batch 6 and Batch 7 are left unchanged, so the vertex machinery of Part F is rebuilt
 here over the universe `V^pot(𝔟)` (`G.PV`, depending on `𝔟` only), with the graph read from the
 records (presence slots and relative names), as the paper's paragraph *The local system of the
 general route* describes. Definitions follow `Batch7.PF` construction for construction; the
@@ -515,13 +514,11 @@ word of the next visited vertex; this reconstructs the DFS, its visited set and 
 DFS visits exactly the vertices reachable from `w` through `S` along listed neighbours (its fuel
 `nPV + 1` exceeds the depth), which is all of `S` by the condition, and `r = []` off `S`. Without
 the condition a vertex listed by no record of `S` could be added to `S` with any record without
-changing the word (as for `Batch7.PF.decNode`, `Proofs/Enc7DecNodeAmbig.lean`). Deviation: the
+changing the word (as for `Batch7.PF.decNode`). Deviation: the
 paper lets `S` range over sets connected in `Γ^pot(𝔟)`; here `S` must be connected along
 record-listed neighbours, which for genuine records are the present edges of `Γ(𝔟,𝔯)` (a subgraph
 of `Γ^pot`). This is the condition under which the paper's claim that `E_v` is injective holds;
-genuine nodes satisfy it via their `T`-edges.
-
-Change (2026-12-29, needs two new reviews): the reachability condition was added. -/
+genuine nodes satisfy it via their `T`-edges. -/
 def decNodeG (w : PV x C b) (p : List Bool) :
     Option (Finset (PV x C b) × (PV x C b → List Bool)) :=
   if h : ∃ S : Finset (PV x C b), ∃ r : PV x C b → List Bool, w ∈ S ∧

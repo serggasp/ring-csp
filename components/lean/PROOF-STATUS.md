@@ -25,7 +25,7 @@ them use only `propext`, `Classical.choice` and `Quot.sound`. No file under `Pap
 | **all** | **126** | **58** | **184** |
 
 All M, R and O statements except `LemSparsificationM` are proved, with no hypotheses
-beyond those written inside the frozen statements themselves. For example, `TWCountFixedR`
+beyond those written inside the statements themselves. For example, `TWCountFixedR`
 and `TWCountGenR` take a reduction satisfying `FixedSpec`/`GenSpec`, and `ThmComponentsClausesR`
 assumes the total literal bound. No proved statement takes `TandonHyp` or `LemSparsificationM` as a
 hypothesis. The T statements that would use them are unproved.

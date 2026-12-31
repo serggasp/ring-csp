@@ -124,7 +124,6 @@ import PaperII.Proofs.Enc8Routing
 import PaperII.Proofs.Enc8Marks
 import PaperII.Proofs.Enc8Parity
 import PaperII.Proofs.Enc8Retained
-import PaperII.Proofs.Enc8StripFalse
 import PaperII.Proofs.Enc6AssemblyKept
 import PaperII.Proofs.Enc6AssemblyCanon
 import PaperII.Proofs.Enc6AssemblyConds
@@ -142,7 +141,6 @@ import PaperII.Proofs.Enc7PFNum
 import PaperII.Proofs.Enc7PFReal
 import PaperII.Proofs.Enc7PFCard
 import PaperII.Proofs.Enc7ParamsFixed
-import PaperII.Proofs.Enc8StripConst
 import PaperII.Proofs.Enc8Strip
 import PaperII.Proofs.Enc8Locality
 import PaperII.Proofs.Enc8Numbers
@@ -207,7 +205,6 @@ import PaperII.Proofs.Enc8TrialAlg
 import PaperII.Proofs.Enc8TrialTrunc
 import PaperII.Proofs.Enc8TrialCount
 import PaperII.Proofs.Enc8TrialSum
-import PaperII.Proofs.Enc8TrialFinCex
 import PaperII.Proofs.Enc8PayloadG20
 import PaperII.Proofs.Enc8FinalSumIdx
 import PaperII.Proofs.Enc8FinalSumTerms

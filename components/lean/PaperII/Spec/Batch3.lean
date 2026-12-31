@@ -1,6 +1,5 @@
 /-
-Paper II (`../paper/main.tex`, statements unchanged since): draft
-statements of batch 3 (section `sec:connected-applications`, environments 10 to 21 of DESIGN.md §4).
+Paper II (`../paper/main.tex`): statements of batch 3 (section `sec:connected-applications`, environments 10 to 21 of DESIGN.md §4).
 
 Statements only (`def … : Prop`) and the constructions they mention; no proofs. Tiers as in
 `../../DESIGN.md` §2.4, `Batch1.lean` and `Batch2.lean`:
@@ -12,7 +11,7 @@ Statements only (`def … : Prop`) and the constructions they mention; no proofs
   lem:vertex-encoding for the instance (`VEOk`, or `WVEData.Ok` for part (iii)) and its parameters;
   the R statements are stated so that they combine with the proved `Batch2.LemVertexEncodingR` (and
   through it `Batch2.ThmComponentsR`);
-* **T** running time against an abstract `TimeModel` (stated and frozen, not to be proved until a
+* **T** running time against an abstract `TimeModel` (stated, not proved until a
   machine model instantiates `TimeModel`).
 
 Environments of batch 3 and their statements.
@@ -32,7 +31,7 @@ Environments of batch 3 and their statements.
 | cor:connected-H-free | `CorConnectedHFreeR`, `CorConnectedHFree` | R, T | `TandonHyp`; `p ≥ 3` also `ThmTandonWidthT` |
 | cor:sigma-rho-dense | `CorSigmaRhoDenseR`, `CorSigmaRhoDense` | R, T | `TandonHyp`; `D ≥ 2` also `ThmTandonWidthT` |
 
-`LemVertexEncodingIIIT` (file `VertexEncodingWide.lean`) is a draft name for lem:vertex-encoding
+`LemVertexEncodingIIIT` (file `VertexEncodingWide.lean`) is a name for lem:vertex-encoding
 (iii), which rests on cor:components-width and thm:tandon-width (batch 5). The bounds proved through
 (iii) are: the first bound of cor:connected-sets (ii), both bounds of cor:sigma-rho, and the first
 bound of the second number of cor:connected-partitions. Their T statements take

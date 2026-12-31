@@ -28,15 +28,14 @@ Inactive vertices carry full local values: S_v ranges over all connected
 sets of at most B_e vertices containing v also when a_v = 0, and (A2)
 forces S_v = {v} there.
 
-Mutation (I): (A2) without S_v = {v}; the count must exceed 1 (this is
-an error found in review, which the earlier version of this check, modelling an
-inactive vertex as (0, None), could not see).
+Mutation (I): (A2) without S_v = {v}; the count must exceed 1 (a model of
+an inactive vertex as (0, None) could not see this).
 
 Mutation (M): (A3) without the exact frontier (received sets with {v}
 partition S_v, senders of sets of size >= 2 are their least centroids):
 the count must exceed 1 somewhere.
 
-Mutations of the domains (round-3 review): (S1) drop |S_v| >= 2 if a_v = 1,
+Mutations of the domains: (S1) drop |S_v| >= 2 if a_v = 1,
 so a vertex may be active with S_v = {v}; the count must exceed 1. (Pv) drop
 p != v, and (Pk) drop k <= floor(log2 B_e): a pointer (v, k), respectively
 (p, floor(log2 B_e)+1), carries no link, so its vertex lies in no R_p, and
@@ -146,8 +145,7 @@ def count_assembly(n, edges, T, core, Be, ell0, dist, mutate=False, inactive_fre
     S_v ranges, as in the local value of sec:own-encoding (main.tex), over all sets of at
     most Be vertices containing v and connected in Gamma, for active and
     inactive v alike. (A2) makes S_v = {v} when a_v = 0; with
-    inactive_free=True this requirement is dropped (mutation for an error found in
-    review), so S_v of an inactive vertex is free. The stored records of
+    inactive_free=True this requirement is dropped (a mutation), so S_v of an inactive vertex is free. The stored records of
     an inactive vertex are forced to rec_v by (C5) and are not modelled
     separately (they would only multiply the overcount of the mutation).
     """
@@ -436,7 +434,7 @@ if __name__ == "__main__":
     print("  mutation M (no exact frontier):", sm)
     assert sm["fail"] > 0, "mutation not detected"
     si = run(6, 7, inactive_free=True, stop_on_detect=True, detached=False)
-    print("  mutation I (S_v free when a_v = 0, an error found in review):", si)
+    print("  mutation I (S_v free when a_v = 0):", si)
     assert si["fail"] > 0 and si["multi"] > 0, "mutation I not detected"
     s1 = run(6, 7, dom="S1", stop_on_detect=True, detached=False)
     print("  mutation S1 (|S_v| >= 2 if a_v = 1 dropped):", s1)

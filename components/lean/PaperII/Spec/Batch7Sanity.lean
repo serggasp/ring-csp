@@ -1,5 +1,5 @@
 /-
-Sanity checks for the draft statements of batch 7 (`Batch7.lean`): the bit formats and the encoding
+Sanity checks for the statements of batch 7 (`Batch7.lean`): the bit formats and the encoding
 helpers compute as intended on small cases, and the statements elaborate with the expected types.
 -/
 import PaperII.Spec.Batch7

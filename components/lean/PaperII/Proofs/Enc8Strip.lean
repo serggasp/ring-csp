@@ -1,9 +1,7 @@
 /-
 Paper II, Appendix A, Part G, `enc:strip` (i)-(iii) and the count of (iv), as lemmas.
 
-The earlier `StripM` (now `Enc8StripConst.StripSameConst`) was false: one constant `c` served the
-hypothesis `D ≤ c ℓ` and the conclusion `H_ext ≤ c n / ℓ` (`not_stripSameConst`). `StripM` was
-restated as `StripFixed` below (`∀ cD, ∃ c`), and `stripM` proves it; the degree bound of the final
+`StripM` is restated as `StripFixed` below (`∀ cD, ∃ c`), and `stripM` proves it; the degree bound of the final
 arc set is used by `enc:locality` and `enc:def-blocks`.
 -/
 import PaperII.Spec.Batch8a
@@ -880,7 +878,7 @@ theorem Hext_std_le (cD : ℝ) : ∃ c : ℝ, 0 < c ∧ ∀ (K : KeyData) (ℓ N
   rw [show (9 * c0 + 5) * (K.n : ℝ) / ℓ = (9 * c0 + 5) * (K.n / ℓ) by ring]
   nlinarith
 
-/-- The restatement of `StripM` (identical to `StripM` since 2026-12-29): with the
+/-- The restatement of `StripM` (identical to `StripM`): with the
 constant of the conclusion depending on the constant `cD` of the hypotheses `D ≤ cD ℓ`,
 `n ≤ 2^{cD ℓ}` (as in `CheckProgM`, `RowsM`, `LocalityM`). -/
 def StripFixed : Prop :=
@@ -923,7 +921,7 @@ theorem stripFixed : StripFixed := by
 
 end Enc8Strip
 
-/-- **`enc:strip`** (`StripM`, restated 2026-12-29 as `Enc8Strip.StripFixed`). -/
+/-- **`enc:strip`** (`StripM`, restated as `Enc8Strip.StripFixed`). -/
 theorem stripM : StripM := Enc8Strip.stripFixed
 
 end G

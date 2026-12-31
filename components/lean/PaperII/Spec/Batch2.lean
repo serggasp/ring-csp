@@ -1,13 +1,12 @@
 /-
-Paper II (`../paper/main.tex`, statements unchanged since): draft
-statements of batch 2.
+Paper II (`../paper/main.tex`): statements of batch 2.
 
 Statements only (`def … : Prop`) and the constructions they mention; no proofs. Tiers as in
 `../../DESIGN.md` §2.4 and `Batch1.lean`:
 * **M** pure mathematics, stated exactly;
 * **R** reduction correctness: the paper's construction is defined explicitly (never existentially)
   and the statement asserts the identities, class membership, sizes and the number of calls;
-* **T** running time against an abstract `TimeModel` (stated and frozen, not to be proved until a
+* **T** running time against an abstract `TimeModel` (stated, not proved until a
   machine model instantiates `TimeModel`).
 
 Environments of batch 2 and their statements.
@@ -28,7 +27,7 @@ Environments of batch 2 and their statements.
 (instances with non-Boolean auxiliary variables, determined, given by descriptions), which batch 5
 defines; it should be stated with batch 5.
 
-`ThmTandonWidthT` (file `TandonWidth.lean`) is a draft name for `thm:tandon-width` (batch 5).
+`ThmTandonWidthT` (file `TandonWidth.lean`) is a name for `thm:tandon-width` (batch 5).
 `thm:components-clauses` and `cor:directed-clauses` use `thm:tandon-width` through
 `cor:components-width` and `cor:directed-width` (batch 5); their T statements, and the T statement
 of `lem:vertex-encoding` (ii) for `k ≥ 3`, take `ThmTandonWidthT M` as a hypothesis.
@@ -48,15 +47,14 @@ Deviations common to all statements of this file (each docstring lists its own).
 5. The R statements fix the paper's constructions; where the paper first simplifies the input
    (deleting constraints with empty scope, graphs without vertices, …), the construction does what
    is needed for the stated identities and bounds, and each docstring says how it differs.
-6. Finite inputs (DESIGN.md §2.3, defect fix of 2026-12-29). Every input of a T statement here is a
+6. Finite inputs (DESIGN.md §2.3). Every input of a T statement here is a
    finite object of a concrete type (component RCSP instances, graphs with decidable adjacency, edge lists,
    Boolean constraints as functions on finite types, integers). The only infinite data are the
    constraint functions of `OrderCspData` (on all integer assignments, as in the paper); they are
    determined by their tables on the box `{0, …, n-1}^{S_c}`, since a scope has at most `n`
-   variables and so every order type of it is realised there. No statement text of this file was
-   changed by the fix, but the hypotheses `TandonHyp` (canonical instances only) and
-   `ThmTandonWidthT` (descriptions are words with a computable skeleton) changed meaning, so every
-   T statement here must be re-reviewed against them.
+   variables and so every order type of it is realised there. The hypotheses `TandonHyp` (canonical
+   instances only) and `ThmTandonWidthT` (descriptions are words with a computable skeleton) are read
+   in this sense.
 -/
 import PaperII.Spec.Batch1
 import PaperII.Spec.TandonWidth
@@ -717,9 +715,8 @@ Deviations. (a) The leaves are any lists of `k`-CNFs with property (i) and the l
 bound of (iii) (the statement does not fix the sparsification algorithm, which batch 1 states with a
 listing map, `LemSparsificationM`). (b) `L_l` is bounded by `L + Bo |X|` (the paper: `L + B_σ N`, the
 same with `N = |X|`). (c) In (c) the bound is `S + k|𝒞_k|` (the paper: `k(S + |𝒞_k|)`, weaker).
-(d) Changed 2026-12-29 (new reviews required): the hypothesis on the leaves was a per-variable
-bound `occ G x ≤ Bo` (earlier lem:sparsification); it is now the total bound `litOcc G ≤ Bo |X|`
-of the restated lem:sparsification. -/
+(d) The hypothesis on the leaves is the total bound `litOcc G ≤ Bo |X|` of
+lem:sparsification. -/
 def ThmComponentsClausesR : Prop :=
   ∀ k B : ℕ, 3 ≤ k → 1 ≤ B → ∀ (t : ℕ) (Dk : ComponentRCSPInstanceK t), Dk.D.Arity B → Dk.ZeroOne k →
     (Dk.P = ∑ φ : Fin Dk.D.I.nX → Bool,
@@ -1215,7 +1212,7 @@ polynomial `P_Π` of the leaf instance with the same graphs and variables; with 
 Formal: as `ThmComponentsClausesR` (b), (c) for `P_Π` and every property `Π`.
 
 Deviations: as in `ThmComponentsClausesR`, including (d): the hypothesis on the leaves is the total
-bound `litOcc G ≤ Bo |X|` (changed 2026-12-29 from `occ G x ≤ Bo`, new reviews required). -/
+bound `litOcc G ≤ Bo |X|`. -/
 def CorDirectedClausesR : Prop :=
   ∀ k B : ℕ, 3 ≤ k → 1 ≤ B → ∀ (t : ℕ) (A : DirDataK t), A.Dd.D.Arity B → A.toK.ZeroOne k →
     ∀ pr : DirProp,

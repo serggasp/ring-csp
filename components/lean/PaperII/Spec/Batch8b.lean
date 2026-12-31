@@ -1,6 +1,5 @@
 /-
-Paper II (`../paper/main.tex`, Appendix A, Part G, lines 7890-8036 and 8037-8723 of the
-working tree of 2026-12-29): draft statements of batch 8, part b: check programs and transcripts
+Paper II (`../paper/main.tex`, Appendix A, Part G): statements of batch 8, part b: check programs and transcripts
 (end of G.1, start of G.2), and the parts of G.2 that do not involve the copy graph (rows, marks,
 parity expansion, trial terms and trial counts).
 

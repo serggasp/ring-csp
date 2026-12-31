@@ -260,19 +260,19 @@ example : DV.Valid 1 1 3 := by
     · simp only [List.get, wcV, WideDescs.bitsToInt]
       push_cast; ring
 
-/-! ### thm:tandon-width: the counterexample of review B is excluded (finite inputs)
+/-! ### thm:tandon-width: a degenerate family is excluded (finite inputs)
 
-Review B (`tw-review-B.md`) built a family with input type `ℕ` whose structure (`k x` copies of an
-empty-scope wide constraint of value `2`, `k x ∈ {0,1}` arbitrary, e.g. the halting predicate)
-satisfied the old `Valid`, with a constant evaluator and `Z = 1 + k x`. Now the input type is fixed
-to `Word`, so the old constructor no longer typechecks, and the skeleton of the adapted family
-lists the `k x` wide constraints: the new hypothesis "`skelProblem` within `K' (n0+L+1)^c`"
+Consider a family with input type `ℕ` whose structure is `k x` copies of an empty-scope wide
+constraint of value `2`, with `k x ∈ {0,1}` arbitrary (e.g. the halting predicate), a constant
+evaluator and `Z = 1 + k x`. The input type of a description family is `Word`, so such a
+constructor does not typecheck, and the skeleton of the family on words lists the `k x` wide
+constraints: the hypothesis "`skelProblem` within `K' (n0+L+1)^c`"
 (constant time here, as `n0 + L + 1 = 2`) asks for an algorithm computing `k`. -/
 
--- The old form of a description family (abstract input type `ℕ`) is not a `WideDescs`.
+-- A description family with abstract input type `ℕ` is not a `WideDescs`.
 #check_failure (⟨ℕ, fun _ => 0, fun _ => instV, fun _ _ => 2⟩ : WideDescs)
 
-/-- Order part of review B's family: one integer variable with domain `{0}`. -/
+/-- Order part of the family: one integer variable with domain `{0}`. -/
 def ordB : OrderInst ℚ := ⟨1, fun _ => 0, fun _ => 0, [], []⟩
 
 /-- The empty-scope wide constraint with value `2`. -/
@@ -281,7 +281,7 @@ def wcB : WideConstraint 1 0 Fin.elim0 := ⟨∅, ∅, fun _ _ => 2⟩
 /-- `N` copies of it. -/
 def wB (N : ℕ) : WideInst := ⟨ordB, 0, Fin.elim0, List.replicate N wcB⟩
 
-/-- Review B's family on words: the structure is `k x` for an arbitrary `k : Word → ℕ`. -/
+/-- The family on words: the structure is `k x` for an arbitrary `k : Word → ℕ`. -/
 def DkB (k : Word → ℕ) : WideDescs := ⟨Set.univ, fun x => wB (k x), fun _ _ => 1⟩
 
 /-- The skeleton (the output of `skelProblem`) determines `k`: an algorithm for `skelProblem`

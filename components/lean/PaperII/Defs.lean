@@ -8,10 +8,10 @@ import this file and add the definitions that only their own statements use.
 Contents.
 * §A Running-time exponents `ℓ, λ, τ̂, τ, ψ_k` and the exponents `ℓ_w, E_w, E'_w` of `sec:wide`.
 * §B The cost interfaces: `RingProblem`/`RingCostModel` (operations over every commutative ring,
-  instantiated by the straight-line programs of G1 Part A, `slp`) and `Problem`/`TimeModel`
+  instantiated by the straight-line programs of RingCSP Part A, `slp`) and `Problem`/`TimeModel`
   (running time on discrete inputs: an abstract interface, see DESIGN.md §2 on why the
   straight-line reading of it is vacuous), with the reading of `2^{O(E)}`.
-* §C Ring CSPs: G1's `Shape`/`Fns`/`partitionFn`, the Ring CSP problem, Boolean instances.
+* §C Ring CSPs: RingCSP's `Shape`/`Fns`/`partitionFn`, the Ring CSP problem, Boolean instances.
 * §D Order-invariant constraints, comparisons, instances of `thm:tandon` and `TandonHyp`.
 * §E Wide constraints (`def:wide`) and circuit constraints (`rem:comparison-circuits`).
 * §F Graphs: simple graphs on `Fin n`, multigraphs and directed multigraphs as edge lists,
@@ -73,7 +73,7 @@ structure RingProblem where
   Struct : Type
   /-- Oracle indices (for Ring CSPs: a constraint and an assignment of its scope). -/
   Q : Struct → Type
-  /-- The output, for every commutative ring (universe 0, as in G1 Part A) and oracle. -/
+  /-- The output, for every commutative ring (universe 0, as in RingCSP Part A) and oracle. -/
   spec : (σ : Struct) → (R : Type) → [CommRing R] → (Q σ → R) → R
 
 /-- A cost model for ring problems: `Within P F T` says that some algorithm of the model computes
@@ -82,7 +82,7 @@ structure RingCostModel where
   /-- Computability within a cost bound on a family of structures. -/
   Within : (P : RingProblem) → Set P.Struct → (P.Struct → ℝ) → Prop
 
-/-- G1 Part A's model (`RingCSPSpec.ComputesWithin`, with G1's oracle instructions `OInstr`): for every
+/-- RingCSP Part A's model (`RingCSPSpec.ComputesWithin`, with RingCSP's oracle instructions `OInstr`): for every
 structure a straight-line program of `0`, `1`, negation, addition, multiplication and oracle
 queries, of length at most `T σ`, whose last result is the output over every commutative ring and
 every oracle. The program may depend on `σ` in any way (non-uniform, algebraic complexity). -/
@@ -120,7 +120,7 @@ def descProblem {α : Type} (g : Word → α) : Problem where
 
 /-- An abstract model of deterministic running time. `Within P F T`: one algorithm (fixed before
 the input) outputs `P.spec x` within `T x` steps on every input `x ∈ F`. The only law required
-here is monotonicity; a machine model (e.g. Cslib single-tape machines, as in G1 Part B) is meant
+here is monotonicity; a machine model (e.g. Cslib single-tape machines, as in RingCSP Part B) is meant
 to instantiate this interface. No instance is provided in this development (DESIGN.md §2.3).
 
 **Finite inputs** (DESIGN.md §2.3, convention of every T statement). A model reads an input only

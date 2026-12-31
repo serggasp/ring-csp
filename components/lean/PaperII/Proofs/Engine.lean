@@ -1,7 +1,7 @@
 /-
-Paper II, batch 1 proofs: `thm:engine` via the proved G1 theorem `RingCSP.Rcsp.thm_rcsp_sqrt`.
+Paper II, batch 1 proofs: `thm:engine` via the proved RingCSP theorem `RingCSP.Rcsp.thm_rcsp_sqrt`.
 
-* `slpRcspIff : SlpRcspIff`: the `slp` cost model on `rcspProblem` is G1's `ComputesWithin`
+* `slpRcspIff : SlpRcspIff`: the `slp` cost model on `rcspProblem` is RingCSP's `ComputesWithin`
   (instruction-by-instruction translation `OInstr ↔ Instr`).
 * `engineBridge : EngineBridge`: `ThmRcspSqrt → ThmEngine` (the case `m = 0` by the program
   `[one]`).
@@ -13,7 +13,7 @@ namespace PaperII.Batch1.Proofs
 
 open RingCSPSpec RingCSPSpecGroup2
 
-/-- Translation of a G1 instruction into an oracle instruction. -/
+/-- Translation of a RingCSP instruction into an oracle instruction. -/
 def toO {S : Shape} : Instr S → OInstr (rcspProblem.Q S)
   | .zero => .zero
   | .one => .one
@@ -22,7 +22,7 @@ def toO {S : Shape} : Instr S → OInstr (rcspProblem.Q S)
   | .mul i j => .mul i j
   | .eval c y => .query ⟨c, y⟩
 
-/-- Translation of an oracle instruction into a G1 instruction. -/
+/-- Translation of an oracle instruction into a RingCSP instruction. -/
 def ofO {S : Shape} : OInstr (rcspProblem.Q S) → Instr S
   | .zero => .zero
   | .one => .one
@@ -97,7 +97,7 @@ theorem engineBridge : EngineBridge := by
     · simpa [h0, engineBound] using hlen
     · simpa [h0] using hval R f
 
-/-- **thm:engine** (Tier O), from the proved G1 theorem `thm_rcsp_sqrt`. -/
+/-- **thm:engine** (Tier O), from the proved RingCSP theorem `thm_rcsp_sqrt`. -/
 theorem thm_engine : ThmEngine := engineBridge RingCSP.Rcsp.thm_rcsp_sqrt
 
 end PaperII.Batch1.Proofs

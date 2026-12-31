@@ -73,8 +73,8 @@ What is tested (a pass is evidence at the sizes below, not a proof):
      D4  parity coefficient 2^|T| instead of 2^(|T|-1): C1 fails;
      D5  discard threshold H + Q instead of H + l + Q: C3 fails;
      D6  mass taken only over the terms whose tests hold, on the sum
-         2^20 [x = x'] with words of length 17 whose difference is X^4 + X
-         (round-2 review of lem:truncation): the mass is then 0, so H1 = 0,
+         2^20 [x = x'] with words of length 17 whose difference is X^4 + X:
+         the mass is then 0, so H1 = 0,
          M = 1, R = 16 and S_R = 1 > 1/16 while S = 0; B2 fails.  With the
          mass of the paper (H1 = 20, R = 56 > 17) the same sum has S_R = S.
 

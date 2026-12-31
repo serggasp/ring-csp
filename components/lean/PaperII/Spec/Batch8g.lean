@@ -1,6 +1,5 @@
 /-
-Paper II (`../paper/main.tex`, Appendix A, Part G, lines 8742-8880 and 9046-9225 of
-the working tree of 2026-12-29): draft statements of batch 8, part g: **the local system
+Paper II (`../paper/main.tex`, Appendix A, Part G): statements of batch 8, part g: **the local system
 `ℒ_{𝔟,F,𝔛}` of the general route and the trial system `ℒ^tr_{𝔟,𝒮}`** (paragraph *The local system
 of the general route*, `tab:enc-G`, `tab:enc-G-links`, *Routing*, `enc:paths` (L1)-(L5), the
 direct checks (D1)-(D7) of `tab:enc-record` read locally).

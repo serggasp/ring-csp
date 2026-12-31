@@ -41,10 +41,10 @@ exactly if the mass is at least 2" (fails on a singleton piece of mass 4);
 vertex, whose slot no check constrains (one absent target per vertex, at its
 least scale, keeps the enumeration small).  To give (G) something to find,
 the candidates X also include, for every edge set T with two components O
-and V - O, V - O a tree, the exterior data of T - O on Gamma - O (the
-counterexample found in review); the expected count is 0.
+and V - O, V - O a tree, the exterior data of T - O on Gamma - O (a
+counterexample); the expected count is 0.
 They are used in the unmutated run and for (G) and (V) only.
-Mutations of the domains (round-3 review): (1) drop |S_v| >= 2 if a_v = 1,
+Mutations of the domains: (1) drop |S_v| >= 2 if a_v = 1,
 so a vertex may be active with S_v = {v} (overcount); (V) drop p != v, so a
 pointer (v, k), which carries no link, leaves v in no R_p (a detached
 candidate is accepted).
