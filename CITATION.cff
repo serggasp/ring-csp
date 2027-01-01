@@ -1,11 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
-title: "Ring CSPs in subexponential time: paper and Lean development"
+title: "Ring CSPs in subexponential time: papers and Lean developments"
 abstract: >-
   The paper "A Refutation of #ETH via Ring CSPs, and Its Algorithmic
   Consequences" with its LaTeX source and an ancillary Lean 4 development
-  that proves every formal statement of the paper.
+  that proves every formal statement of the paper (folder refutation/), and
+  the technical report "Counting Connected and Acyclic Sets in Subexponential
+  Time via Ring CSPs" with its LaTeX source, a Lean 4 development of its
+  statements and proofs of correctness, and test scripts (folder
+  components/).
 authors:
   - family-names: Gaspers
     given-names: Serge
@@ -19,8 +23,6 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25488230
     description: "Version v1.0"
-version: v1.0
-date-released: 2026-12-21
 repository-code: "https://github.com/serggasp/ring-csp"
 keywords:
   - Ring CSP
@@ -28,6 +30,9 @@ keywords:
   - counting satisfying assignments
   - exact algorithms
   - Lean 4
+  - connected sets
+  - Tutte polynomial
+  - directed feedback vertex set
 preferred-citation:
   type: article
   title: "A Refutation of #ETH via Ring CSPs, and Its Algorithmic Consequences"
@@ -38,3 +43,12 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0002-6947-9238"
   year: 2026
   doi: 10.5281/zenodo.25393241
+references:
+  - type: report
+    title: "Counting Connected and Acyclic Sets in Subexponential Time via Ring CSPs"
+    authors:
+      - family-names: Gaspers
+        given-names: Serge
+        affiliation: "UNSW Sydney, Australia"
+        orcid: "https://orcid.org/0000-0002-6947-9238"
+    notes: "Technical report; source and Lean development in the folder components/."

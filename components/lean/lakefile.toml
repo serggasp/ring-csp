@@ -1,0 +1,17 @@
+name = "PaperII"
+version = "0.1.0"
+defaultTargets = ["PaperII"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# The Lean development of the #ETH refutation paper (../../refutation/anc) proves
+# thm:engine (RingCSPSpec.ThmRcspSqrt); it pins Mathlib, Cslib, Physlib and Algolean.
+[[require]]
+name = "RingCSP"
+path = "../../refutation/anc"
+
+[[lean_lib]]
+name = "PaperII"
